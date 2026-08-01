@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAXOCKC — Tienda Oficial</title>
+<meta name="description" content="Tienda oficial de NAXOCKC. Rangos, kits y beneficios para apoyar al servidor de Minecraft.">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="Logo NAXOCKC">
+      <span>NAXOCKC</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="rangos.html">Rangos</a>
+      <a href="kits.html">Kits</a>
+      <a href="wiki/index.html">Wiki</a>
+      <a href="staff.html">Staff</a>
+      <a href="index.html#como-comprar">Cómo comprar</a>
+      <a class="btn-discord" data-discord-link href="https://discord.com/invite/xyCjghxMJR" target="_blank" rel="noopener">Únete al Discord</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Servidor de Minecraft</span>
+        <h1>Cada compra<br>alimenta el <span class="grad">fénix</span><br>y el <span class="grad">árbol arcano</span></h1>
+        <p class="lead">
+          Bienvenido, aventurero. Los fondos recaudados en esta tienda cubren
+          los costos del servidor de NAXOCKC para que la comunidad siga
+          jugando sin interrupciones.
+        </p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="rangos.html">Ver rangos</a>
+          <a class="btn-ghost" href="kits.html">Ver kits</a>
+        </div>
+
+        <div class="ip-box" data-ip-box>
+          <span class="ip-label">IP del servidor</span>
+          <code>play.naxockc.uk</code>
+          <button type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            Copiar
+          </button>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+            Pagos verificados por staff
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg>
+            Entrega en 5–60 min
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.4c-2.8-1.5-6.9-1.9-8.8-.4-1.9-1.5-6-1.1-8.8.4-1 3.9-.4 12.4 8.8 15.6 9.2-3.2 9.8-11.7 8.8-15.6z"/></svg>
+            Servidor activo 24/7
+          </div>
+        </div>
+      </div>
+      <div class="hero-mark">
+        <img src="images/logo.png" alt="Fénix de hielo y árbol arcano — emblema de NAXOCKC">
+      </div>
+    </div>
+  </section>
+
+  <div class="crescent-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="crescentGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1f5fb8"/>
+          <stop offset="50%" stop-color="#0b0f1c"/>
+          <stop offset="100%" stop-color="#5c1fa3"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,0 C300,90 900,90 1200,0 L1200,90 L0,90 Z" fill="url(#crescentGrad)" opacity="0.35"/>
+    </svg>
+  </div>
+
+  <!-- ============ PROMOS ============ -->
+  <section style="padding-top: 1rem; padding-bottom: 1rem;">
+    <div class="container">
+      <div class="promo-banner" data-render="promos"></div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section style="padding-top: 2rem; padding-bottom: 2rem;">
+    <div class="container">
+      <div class="stats-band" data-render="stats"></div>
+    </div>
+  </section>
+
+  <!-- ============ DESTACADOS ============ -->
+  <section id="destacados">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Destacado</span>
+        <h2>Lo más elegido por la comunidad</h2>
+        <p>Una selección de rangos y kits, directo desde el catálogo oficial.</p>
+      </div>
+      <div class="grid" data-render="destacados"></div>
+    </div>
+  </section>
+
+  <!-- ============ INFO STRIP ============ -->
+  <section class="strip">
+    <div class="strip-grid">
+      <div class="strip-item">
+        <span class="num">Pago</span>
+        <h3>💳 Métodos de pago</h3>
+        <ul>
+          <li>PayPal</li>
+          <li>Todos los pagos se gestionan manualmente por Discord, de forma segura y controlada.</li>
+        </ul>
+      </div>
+      <div class="strip-item">
+        <span class="num">Política</span>
+        <h3>🚫 No reembolso</h3>
+        <p>Todas las compras son finales. Revisa bien tu pedido antes de pagar — no se realizan devoluciones.</p>
+      </div>
+      <div class="strip-item">
+        <span class="num">Tiempos</span>
+        <h3>📦 Entrega</h3>
+        <p>Recibes tus ítems entre 5 y 60 minutos tras el pago. En momentos de alta demanda puede tardar un poco más — mantén tu inventario libre.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CÓMO COMPRAR ============ -->
+  <section id="como-comprar">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Proceso</span>
+        <h2>¿Cómo comprar?</h2>
+        <p>Todo el proceso se hace a través de nuestro Discord oficial.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Únete al Discord</h3>
+          <p>Entra a nuestro servidor oficial usando el botón de arriba.</p>
+        </div>
+        <div class="step">
+          <h3>Abre un ticket</h3>
+          <p>Contacta a un miembro del staff a través del sistema de tickets.</p>
+        </div>
+        <div class="step">
+          <h3>Elige tu producto</h3>
+          <p>Te confirmamos detalles, precio final y formas de pago.</p>
+        </div>
+        <div class="step">
+          <h3>Recibe tus ítems</h3>
+          <p>Tras el pago, recibes tu compra en el servidor en pocos minutos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIOS ============ -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Comunidad</span>
+        <h2>Lo que dice la comunidad</h2>
+        <p>Opiniones de jugadores que ya apoyaron al servidor. Edítalas en <code>js/data.js</code>.</p>
+      </div>
+      <div class="testimonials" data-render="testimonios"></div>
+    </div>
+  </section>
+
+  <!-- ============ ALIADOS ============ -->
+  <section id="aliados">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Comunidad</span>
+        <h2>Servidores aliados</h2>
+        <p>Comunidades con las que colaboramos. Edítalas en <code>js/data.js</code>.</p>
+      </div>
+      <div class="aliados-grid" data-render="aliados"></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Antes de comprar</h2>
+        <p>Si tienes otra duda, nuestro staff te responde en Discord.</p>
+      </div>
+      <div class="faq-list" data-render="faq"></div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL ============ -->
+  <section>
+    <div class="container">
+      <div class="cta-final">
+        <span class="eyebrow">¿Listo, aventurero?</span>
+        <h2>Tu apoyo mantiene el mundo de NAXOCKC en pie</h2>
+        <p>Únete a la comunidad y elige el rango o kit que mejor se adapte a tu aventura.</p>
+        <div class="hero-cta">
+          <a class="btn-primary" data-discord-link href="https://discord.com/invite/xyCjghxMJR" target="_blank" rel="noopener">Únete a Discord</a>
+          <a class="btn-ghost" href="rangos.html">Explorar catálogo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="Logo NAXOCKC">
+          <span>NAXOCKC</span>
+        </div>
+        <p>Servidor independiente de Minecraft. No afiliado con Mojang AB, Microsoft ni Minecraft.</p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <ul class="links">
+          <li><a href="rangos.html">Rangos</a></li>
+          <li><a href="kits.html">Kits</a></li>
+          <li><a href="index.html#como-comprar">Cómo comprar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Comunidad</h4>
+        <ul class="links">
+          <li><a href="wiki/index.html">Wiki del servidor</a></li>
+          <li><a href="staff.html">Staff</a></li>
+          <li><a data-discord-link href="https://discord.com/invite/xyCjghxMJR" target="_blank" rel="noopener">Discord oficial</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2025 NAXOCKC. Todos los derechos reservados.</span>
+      <span>Las compras solo se realizan a través de nuestro Discord oficial.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
