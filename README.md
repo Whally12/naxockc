@@ -359,3 +359,25 @@ ayuda a Claude para revisar qué está mal.
 Esta carpeta funciona en cualquier hosting de archivos estáticos:
 GitHub Pages, Netlify, Vercel, o tu propio hosting con FTP. Solo sube la
 carpeta completa tal cual — no necesita "instalación" ni base de datos.
+
+---
+
+## 📄 Página dedicada de un rango (ej. VIP Noble)
+
+Algunos rangos tienen una **página completa** (no solo el modal).
+
+- Archivo: `rangos/vip.html` (ruta `/rangos/vip.html`)
+- **No aparece en el menú** de navegación
+- Se abre al pulsar **Ver todos los beneficios** (o la tarjeta) del rango VIP en `rangos.html`
+
+### Cómo crear otra página de rango (Élite, Premium…)
+
+1. En `js/data.js`, en ese rango agrega:
+```js
+slug: "elite",
+pagina: "rangos/elite.html",
+pagina_detalle: { /* mismo formato que el VIP */ },
+```
+2. Copia `rangos/vip.html` → `rangos/elite.html`
+3. Cambia `data-rango-page="vip"` por `data-rango-page="elite"`
+4. Listo: la tarjeta del catálogo enlazará sola a esa página.

@@ -6,6 +6,143 @@
 document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Menú móvil ---------- */
   const toggle = document.querySelector(".menu-toggle");
+
+  /* ============================================================
+     NAVEGACIÓN GLOBAL (Tienda dropdown + links)
+     ============================================================ */
+  function getBasePrefix() {
+    const path = location.pathname.replace(/\\/g, "/");
+    if (path.includes("/wiki/")) return "../";
+    if (/\/rangos\//.test(path) && !/rangos\.html$/.test(path)) return "../";
+    if (/\/kits\//.test(path) && !/kits\.html$/.test(path)) return "../";
+    return "";
+  }
+
+  function renderGlobalNav() {
+    const nav = document.querySelector(".nav-links");
+    if (!nav) return;
+    const base = getBasePrefix();
+    const path = location.pathname.replace(/\\/g, "/");
+    const file = path.split("/").pop() || "";
+
+    const cats = (typeof TIENDA_CATEGORIAS !== "undefined" ? TIENDA_CATEGORIAS : [
+      { id: "rangos", nombre: "Rangos", href: "rangos.html" },
+      { id: "kits", nombre: "Kits", href: "kits.html" },
+      { id: "llaves", nombre: "Llaves", href: "llaves.html" },
+      { id: "gemas", nombre: "Gemas", href: "gemas.html" },
+      { id: "cosmeticos", nombre: "Cosméticos", href: "cosmeticos.html" },
+      { id: "otros", nombre: "Otros", href: "otros.html" },
+    ]);
+
+    const isStore = cats.some((c) => file === c.href);
+    const dropItems = cats.map((c) => {
+      const active = file === c.href ? ' class="active"' : "";
+      return `<a href="${base}${c.href}"${active}>${c.nombre}</a>`;
+    }).join("");
+
+    const disc = (typeof DISCORD_URL !== "undefined" ? DISCORD_URL : "https://discord.com/invite/xyCjghxMJR");
+
+    const isInfo = ["calculadora", "como-comprar", "aliados"].some((h) => location.hash.replace("#","") === h);
+
+    nav.innerHTML = `
+      <a href="${base}index.html"${file === "index.html" || file === "" ? ' class="active"' : ""}>Inicio</a>
+      <div class="nav-dropdown${isStore ? " is-active" : ""}" data-drop="tienda">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tienda</button>
+        <div class="nav-drop-menu" role="menu">${dropItems}</div>
+      </div>
+      <div class="nav-dropdown${isInfo ? " is-active" : ""}" data-drop="info">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Información</button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="${base}index.html#calculadora">Calculadora de compra</a>
+          <a href="${base}index.html#como-comprar">Cómo comprar</a>
+          <a href="${base}index.html#aliados">Servidores aliados</a>
+        </div>
+      </div>
+      <a href="${base}wiki/index.html"${path.includes("/wiki/") ? ' class="active"' : ""}>Wiki</a>
+      <a href="${base}staff.html"${file === "staff.html" ? ' class="active"' : ""}>Staff</a>
+      <a class="btn-discord" data-discord-link href="${disc}" target="_blank" rel="noopener">Únete al Discord</a>
+    `;
+
+    nav.querySelectorAll(".nav-dropdown").forEach((dd) => {
+      const btn = dd.querySelector(".nav-drop-btn");
+      btn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        nav.querySelectorAll(".nav-dropdown").forEach((other) => {
+          if (other !== dd) {
+            other.classList.remove("open");
+            other.querySelector(".nav-drop-btn")?.setAttribute("aria-expanded", "false");
+          }
+        });
+        const open = dd.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+    document.addEventListener("click", () => {
+      nav.querySelectorAll(".nav-dropdown").forEach((dd) => {
+        dd.classList.remove("open");
+        dd.querySelector(".nav-drop-btn")?.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+  renderGlobalNav();
+
+  function renderGlobalFooter() {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const base = getBasePrefix();
+    const disc = typeof DISCORD_URL !== "undefined" ? DISCORD_URL : "https://discord.com/invite/xyCjghxMJR";
+    const cats = typeof TIENDA_CATEGORIAS !== "undefined" ? TIENDA_CATEGORIAS : [
+      { nombre: "Rangos", href: "rangos.html" },
+      { nombre: "Kits", href: "kits.html" },
+      { nombre: "Cosméticos", href: "cosmeticos.html" },
+      { nombre: "Otros", href: "otros.html" },
+    ];
+    const tiendaLinks = cats.map((c) =>
+      `<li><a href="${base}${c.href}">${c.nombre}</a></li>`
+    ).join("") + `<li><a href="${base}index.html#como-comprar">Cómo comprar</a></li>`;
+
+    const com = (typeof FOOTER_COMUNIDAD !== "undefined" ? FOOTER_COMUNIDAD : []);
+    const comLinks = com.map((item) => {
+      let href = item.href || "#";
+      if (item.internal) {
+        href = base + href;
+      }
+      const ext = item.external && href && href !== "#"
+        ? ' target="_blank" rel="noopener"'
+        : "";
+      const discAttr = (item.nombre || "").toLowerCase() === "discord" ? ' data-discord-link' : "";
+      return `<li><a href="${href}"${ext}${discAttr}>${item.nombre}</a></li>`;
+    }).join("");
+
+    footer.innerHTML = `
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="${base}images/logo.png" alt="Logo NAXOCKC">
+            <span>NAXOCKC</span>
+          </div>
+          <p>Servidor independiente de Minecraft. No afiliado con Mojang AB, Microsoft ni Minecraft.</p>
+        </div>
+        <div>
+          <h4>Tienda</h4>
+          <ul class="links">${tiendaLinks}</ul>
+        </div>
+        <div>
+          <h4>Comunidad</h4>
+          <ul class="links">${comLinks}</ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© 2025 NAXOCKC. Todos los derechos reservados.</span>
+        <span>Las compras solo se realizan a través de nuestro Discord oficial.</span>
+      </div>
+    </div>`;
+  }
+  renderGlobalFooter();
+
+
+
   const nav = document.querySelector(".nav-links");
   if (toggle && nav) {
     toggle.addEventListener("click", () => {
@@ -148,13 +285,33 @@ document.addEventListener("DOMContentLoaded", () => {
     return base || ("item-" + index);
   }
 
+  function resolveHref(pagina) {
+    if (!pagina) return "";
+    let href = String(pagina);
+    const path = location.pathname.replace(/\\/g, "/");
+    if (path.includes("/wiki/")) href = "../" + href;
+    else if (/\/rangos\//.test(path) && !/rangos\.html$/.test(path))
+      href = href.replace(/^rangos\//, "").replace(/^kits\//, "../kits/");
+    else if (/\/kits\//.test(path) && !/kits\.html$/.test(path))
+      href = href.replace(/^kits\//, "").replace(/^rangos\//, "../rangos/");
+    return href;
+  }
+
+  function assetPath(src) {
+    if (!src) return src;
+    const path = location.pathname.replace(/\\/g, "/");
+    if ((path.includes("/wiki/") || path.includes("/rangos/") || path.includes("/kits/")) && !src.startsWith("../") && !src.startsWith("http"))
+      return "../" + src;
+    return src;
+  }
+
   function buildCard(item, fallbackIcon, index) {
     const pid = slugId(item, index);
     window.NAXO_PRODUCTOS[pid] = item;
 
-    const { nombre, duracion, tipo, precio, precio_anterior, destacado, desc, beneficios } = item;
+    const { nombre, duracion, tipo, precio, precio_anterior, destacado, desc } = item;
     const card = document.createElement("article");
-    card.className = "card" + (destacado ? " featured" : "");
+    card.className = "product-card" + (destacado ? " featured" : "");
 
     const tagLabel = duracion || tipo || "";
     const tieneDescuento = precio_anterior && parseFloat(precio_anterior) > parseFloat(precio);
@@ -163,47 +320,76 @@ document.addEventListener("DOMContentLoaded", () => {
       : 0;
 
     const etiqueta = tieneDescuento
-      ? `<span class="card-tag discount">-${descuentoPct}% OFF</span>`
+      ? `<span class="card-tag discount">-${descuentoPct}%</span>`
       : destacado
       ? `<span class="card-tag">Más popular</span>`
       : "";
 
-    const precioHtml = tieneDescuento
-      ? `<span class="price"><span class="old">$${precio_anterior}</span> $${precio} <small>USD${tagLabel ? " · " + tagLabel : ""}</small></span>`
-      : `<span class="price">$${precio} <small>USD${tagLabel ? " · " + tagLabel : ""}</small></span>`;
+    const precioNum = parseFloat(precio);
+    const precioBlock = Number.isFinite(precioNum)
+      ? `<div class="product-price">
+           <span class="from">Desde</span>
+           <div class="amount">
+             ${tieneDescuento ? `<span class="old">$${precio_anterior}</span>` : ""}
+             <strong>$${Number(precio).toFixed(2)}</strong>
+             <small>USD</small>
+           </div>
+         </div>`
+      : `<div class="product-price"><span class="from">${precio || "Próximamente"}</span></div>`;
 
-    const beneficiosCortos = (beneficios || []).slice(0, 4);
+    const tienePagina = item.pagina && String(item.pagina).trim();
+    const paginaHref = resolveHref(tienePagina ? item.pagina : "");
+
+    const shortDesc = (desc || "").trim();
+    const imgSrc = item.imagen ? assetPath(item.imagen) : "";
+    const media = imgSrc
+      ? `<img src="${imgSrc}" alt="${nombre || ""}" loading="lazy" decoding="async">`
+      : `<div class="product-icon-fallback">${iconOrImage(item, fallbackIcon)}</div>`;
+
+    const cta = tienePagina
+      ? `<a class="card-cta" href="${paginaHref}">Ver detalles</a>`
+      : (Number.isFinite(precioNum)
+          ? `<button type="button" class="card-cta" data-product-id="${pid}">Ver detalles</button>`
+          : `<span class="card-cta is-disabled">Próximamente</span>`);
 
     card.innerHTML = `
       ${etiqueta}
-      <div class="card-icon">${iconOrImage(item, fallbackIcon)}</div>
-      <h3>${nombre}</h3>
-      <p class="desc">${desc || ""}</p>
-      <ul class="perks">
-        ${beneficiosCortos.map((b) => `<li>${ICONS.check}<span>${b}</span></li>`).join("")}
-      </ul>
-      <button type="button" class="card-more" data-product-id="${pid}">
-        ${ICONS.info} Ver todos los beneficios
-      </button>
-      <div class="card-footer">
-        ${precioHtml}
-        <a class="card-cta" href="${DISCORD}" target="_blank" rel="noopener">Comprar</a>
+      <div class="product-media">${media}</div>
+      <div class="product-body">
+        ${tagLabel ? `<span class="product-type">${tagLabel}</span>` : ""}
+        <h3>${nombre || ""}</h3>
+        <p class="desc">${shortDesc}</p>
+        ${precioBlock}
+        <div class="product-actions">${cta}</div>
       </div>
     `;
 
-    // Listener directo en el botón (más fiable que solo delegación)
-    const moreBtn = card.querySelector(".card-more");
-    if (moreBtn) {
-      moreBtn.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
+    const detailBtn = card.querySelector("button.card-cta[data-product-id]");
+    if (detailBtn) {
+      detailBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         openModal(item);
       });
     }
+
+    if (tienePagina) {
+      card.style.cursor = "pointer";
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a,button")) return;
+        location.href = paginaHref;
+      });
+    } else if (Number.isFinite(precioNum)) {
+      card.style.cursor = "pointer";
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a,button")) return;
+        openModal(item);
+      });
+    }
+
     return card;
   }
 
-  /* ---------- Destacados ---------- */
   const featuredGrid = document.querySelector("[data-render='destacados']");
   if (featuredGrid && typeof RANGOS !== "undefined" && typeof KITS !== "undefined") {
     const items = [
@@ -300,14 +486,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------- IP del servidor copiable ---------- */
-  const ipBox = document.querySelector("[data-ip-box]");
-  if (ipBox && typeof SERVER_IP !== "undefined") {
+  /* IP boxes (Java + Bedrock) */
+  document.querySelectorAll("[data-ip-box]").forEach((ipBox) => {
+    const type = ipBox.getAttribute("data-ip-type") || "java";
     const codeEl = ipBox.querySelector("code");
     const btn = ipBox.querySelector("button");
-    codeEl.textContent = SERVER_IP;
-    btn.addEventListener("click", async () => {
+    let value = typeof SERVER_IP !== "undefined" ? SERVER_IP : "naxockc.uk";
+    if (type === "bedrock") {
+      const host = (typeof BEDROCK_IP !== "undefined" ? BEDROCK_IP : "naxockc").toLowerCase();
+      const port = typeof BEDROCK_PORT !== "undefined" ? BEDROCK_PORT : "19999";
+      value = (host + ":" + port).toLowerCase();
+      if (codeEl) codeEl.textContent = value;
+    } else {
+      value = String(value).toLowerCase();
+      if (codeEl) codeEl.textContent = value;
+    }
+    btn?.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(SERVER_IP);
+        await navigator.clipboard.writeText(value);
         const original = btn.innerHTML;
         ipBox.classList.add("copied");
         btn.textContent = "¡Copiada!";
@@ -315,19 +511,37 @@ document.addEventListener("DOMContentLoaded", () => {
           ipBox.classList.remove("copied");
           btn.innerHTML = original;
         }, 1800);
-      } catch (e) {
-        /* portapapeles no disponible: no bloquea la UI */
-      }
+      } catch (e) {}
     });
+  });
+
+  /* Meta pills */
+  const meta = document.querySelector("[data-server-meta]");
+  if (meta) {
+    const ver = typeof SERVER_VERSION !== "undefined" ? SERVER_VERSION : "1.21.6";
+    const plats = typeof SERVER_PLATFORMS !== "undefined" ? SERVER_PLATFORMS : "Java y Bedrock · Premium y No Premium";
+    meta.innerHTML = `
+      <span class="pill">Versión ${ver}</span>
+      <span class="pill">Java &amp; Bedrock</span>
+      <span class="pill">Premium y No Premium</span>
+    `;
   }
 
   /* ---------- Stats ---------- */
   const statsBand = document.querySelector("[data-render='stats']");
   if (statsBand && typeof STATS !== "undefined") {
+    statsBand.classList.add("stats-band", "stats-band--info");
     STATS.forEach((s) => {
       const el = document.createElement("div");
-      el.className = "stat";
-      el.innerHTML = `<div class="n">${s.n}</div><div class="l">${s.l}</div>`;
+      el.className = "stat info-stat";
+      const title = s.label || s.l || "";
+      const value = s.valor || s.n || "";
+      const ico = (typeof ICONS !== "undefined" && s.icono && ICONS[s.icono]) ? ICONS[s.icono] : "";
+      el.innerHTML = `
+        <div class="stat-ico">${ico}</div>
+        <div class="n">${title}</div>
+        <div class="l">${value}</div>
+      `;
       statsBand.appendChild(el);
     });
   }
@@ -558,6 +772,387 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       window.addEventListener("scroll", onScroll);
       onScroll();
+    }
+  }
+
+
+
+  /* ============================================================
+     REDES SOCIALES + ROL NOTIFICACIONES
+     ============================================================ */
+  document.querySelectorAll("[data-render='socials']").forEach((socialsGrid) => {
+    if (typeof SOCIALS === "undefined") return;
+    socialsGrid.innerHTML = "";
+    SOCIALS.forEach((s) => {
+      const a = document.createElement("a");
+      a.className = "social-link";
+      a.href = s.href || "#";
+      a.textContent = s.nombre;
+      if (s.href && s.href !== "#") {
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+      socialsGrid.appendChild(a);
+    });
+  });
+
+  const notifyBox = document.querySelector("[data-notify-role]");
+  if (notifyBox && typeof DISCORD_NOTIFY_ROLE !== "undefined") {
+    const code = notifyBox.querySelector("[data-notify-code]");
+    const btn = notifyBox.querySelector("[data-notify-copy]");
+    const display = "||" + DISCORD_NOTIFY_ROLE + "||";
+    if (code) code.textContent = display;
+    btn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(display);
+        const prev = btn.textContent;
+        btn.textContent = "¡Copiado!";
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      } catch (_) {}
+    });
+  }
+
+  /* ============================================================
+     CALCULADORA DE COMPRA
+     ============================================================ */
+  const calcRoot = document.querySelector("[data-calc]");
+  if (calcRoot) {
+    const nickIn = calcRoot.querySelector("[data-calc-nick]");
+    const productSel = calcRoot.querySelector("[data-calc-product]");
+    const qtyIn = calcRoot.querySelector("[data-calc-qty]");
+    const cartEl = calcRoot.querySelector("[data-calc-cart]");
+    const codeIn = calcRoot.querySelector("[data-calc-code]");
+    const codeMsg = calcRoot.querySelector("[data-calc-code-msg]");
+    const addBtn = calcRoot.querySelector("[data-calc-add]");
+    const applyBtn = calcRoot.querySelector("[data-calc-apply]");
+    const submitBtn = calcRoot.querySelector("[data-calc-submit]");
+
+    const sumNick = calcRoot.querySelector("[data-sum-nick]");
+    const sumItems = calcRoot.querySelector("[data-sum-items]");
+    const sumSub = calcRoot.querySelector("[data-sum-sub]");
+    const sumDisc = calcRoot.querySelector("[data-sum-disc]");
+    const sumTotal = calcRoot.querySelector("[data-sum-total]");
+
+    const catalog = [];
+    const pushItems = (arr, cat) => {
+      if (!arr) return;
+      arr.forEach((it) => {
+        const price = parseFloat(it.precio);
+        if (!Number.isFinite(price)) return;
+        catalog.push({
+          id: (it.slug || it.id || it.nombre) + "::" + cat,
+          nombre: it.nombre + (it.apodo ? " · " + it.apodo : ""),
+          precio: price,
+          categoria: cat,
+        });
+      });
+    };
+    if (typeof RANGOS !== "undefined") pushItems(RANGOS, "Rangos");
+    if (typeof KITS !== "undefined") pushItems(KITS, "Kits");
+    if (typeof LLAVES !== "undefined") pushItems(LLAVES, "Llaves");
+    if (typeof GEMAS !== "undefined") pushItems(GEMAS, "Gemas");
+    if (typeof COSMETICOS !== "undefined") pushItems(COSMETICOS, "Cosméticos");
+    if (typeof OTROS !== "undefined") pushItems(OTROS, "Otros");
+
+    // fill select
+    const groups = {};
+    catalog.forEach((p) => {
+      if (!groups[p.categoria]) groups[p.categoria] = [];
+      groups[p.categoria].push(p);
+    });
+    Object.keys(groups).forEach((cat) => {
+      const og = document.createElement("optgroup");
+      og.label = cat;
+      groups[cat].forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.nombre} — $${p.precio.toFixed(2)}`;
+        og.appendChild(opt);
+      });
+      productSel.appendChild(og);
+    });
+
+    const state = { items: [], code: null, percent: 0 };
+
+    const money = (n) => "$" + n.toFixed(2) + " USD";
+
+    const renderCart = () => {
+      if (!state.items.length) {
+        cartEl.innerHTML = '<p class="calc-empty">Aún no hay productos en el carrito.</p>';
+        return;
+      }
+      cartEl.innerHTML = state.items.map((it, idx) => `
+        <div class="calc-line">
+          <div class="calc-line-info">
+            <strong>${it.nombre}</strong>
+            <span>${it.categoria} · $${it.precio.toFixed(2)} × ${it.qty}</span>
+          </div>
+          <div class="calc-line-right">
+            <span>$${(it.precio * it.qty).toFixed(2)}</span>
+            <button type="button" data-calc-remove="${idx}" aria-label="Quitar">×</button>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    const compute = () => {
+      const sub = state.items.reduce((a, it) => a + it.precio * it.qty, 0);
+      const disc = sub * (state.percent / 100);
+      const total = Math.max(0, sub - disc);
+      return { sub, disc, total };
+    };
+
+    const renderSummary = () => {
+      const nick = (nickIn.value || "").trim() || "—";
+      const { sub, disc, total } = compute();
+      sumNick.textContent = nick;
+      if (!state.items.length) {
+        sumItems.textContent = "Ninguno";
+      } else {
+        sumItems.innerHTML = state.items.map((it) =>
+          `${it.nombre} ×${it.qty}`
+        ).join("<br>");
+      }
+      sumSub.textContent = money(sub);
+      if (state.percent > 0) {
+        sumDisc.textContent = `−${money(disc)} (${state.percent}% · ${state.code})`;
+      } else {
+        sumDisc.textContent = "—";
+      }
+      sumTotal.textContent = money(total);
+    };
+
+    const refresh = () => { renderCart(); renderSummary(); };
+
+    addBtn?.addEventListener("click", () => {
+      const id = productSel.value;
+      if (!id) return;
+      const prod = catalog.find((p) => p.id === id);
+      if (!prod) return;
+      const qty = Math.max(1, Math.min(99, parseInt(qtyIn.value, 10) || 1));
+      const existing = state.items.find((i) => i.id === id);
+      if (existing) existing.qty += qty;
+      else state.items.push({ ...prod, qty });
+      qtyIn.value = 1;
+      productSel.value = "";
+      refresh();
+    });
+
+    cartEl?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-calc-remove]");
+      if (!btn) return;
+      const idx = parseInt(btn.getAttribute("data-calc-remove"), 10);
+      state.items.splice(idx, 1);
+      refresh();
+    });
+
+    const applyCode = () => {
+      const raw = (codeIn.value || "").trim().toUpperCase();
+      const map = typeof DISCOUNT_CODES !== "undefined" ? DISCOUNT_CODES : {};
+      if (!raw) {
+        state.code = null; state.percent = 0;
+        codeMsg.hidden = true;
+        refresh();
+        return;
+      }
+      if (map[raw] != null) {
+        state.code = raw;
+        state.percent = Number(map[raw]) || 0;
+        codeMsg.hidden = false;
+        codeMsg.className = "calc-code-msg ok";
+        codeMsg.textContent = "Código aplicado correctamente.";
+      } else {
+        state.code = null; state.percent = 0;
+        codeMsg.hidden = false;
+        codeMsg.className = "calc-code-msg err";
+        codeMsg.textContent = "Código inválido.";
+      }
+      refresh();
+    };
+    applyBtn?.addEventListener("click", applyCode);
+    codeIn?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyCode(); } });
+    nickIn?.addEventListener("input", renderSummary);
+    submitBtn?.addEventListener("click", () => { applyCode(); refresh(); calcRoot.classList.add("calc-pulse"); setTimeout(() => calcRoot.classList.remove("calc-pulse"), 600); });
+    refresh();
+  }
+
+
+  /* ============================================================
+     PÁGINA DE DETALLE DE RANGO (data-rango-page="vip")
+     ============================================================ */
+  const rangoPageSlug = document.querySelector("[data-rango-page]")?.getAttribute("data-rango-page");
+  const rangoRoot = document.querySelector("[data-rango-root]");
+  if (rangoPageSlug && rangoRoot) {
+    const pool = []
+      .concat(typeof RANGOS !== "undefined" ? RANGOS : [])
+      .concat(typeof KITS !== "undefined" ? KITS : []);
+    const rank = pool.find((r) => r.slug === rangoPageSlug)
+      || pool.find((r) => (r.nombre || "").toLowerCase() === rangoPageSlug);
+    const d = rank && (rank.pagina_detalle || null);
+
+    if (!rank || !d) {
+      rangoRoot.innerHTML = `<div class="container"><p style="color:var(--ink-dim);padding:2rem 0;">No se encontró este rango. <a href="../rangos.html" style="color:var(--ice-300);">Volver a rangos</a></p></div>`;
+    } else {
+      document.title = (d.titulo_hero || rank.nombre) + " — NAXOCKC";
+
+      const obtendras = (d.obtendras || []).map((o) => `
+        <div class="rank-tile">
+          <div class="tile-icon">✦</div>
+          <h3>${o.titulo}</h3>
+          <p>${o.desc || ""}</p>
+        </div>`).join("");
+
+      const comandos = (d.comandos || []).map((c) => `
+        <div class="rank-tile">
+          <div class="cmd">${c.cmd}</div>
+          <h3>${c.nombre}</h3>
+          <p>${c.desc || ""}</p>
+        </div>`).join("");
+
+      const recompensas = (d.recompensa || []).map((r) => `
+        <div class="rank-reward">
+          <div class="ri">${r.icon || "🎁"}</div>
+          <span>${r.item}</span>
+        </div>`).join("");
+
+      const recompensas10 = (d.recompensa_10d || []).map((r) => `
+        <div class="rank-reward">
+          <div class="ri">${r.icon || "🔁"}</div>
+          <span>${r.item}</span>
+        </div>`).join("");
+
+      const herramientas = (d.herramientas || []).map((h) => `
+        <div class="tool-card">
+          <div class="tool-head">
+            <div class="tool-emoji">${h.icon || "⚒️"}</div>
+            <div>
+              <h3>${h.nombre}</h3>
+              <div class="lvl">Nivel ${h.nivel || ""}</div>
+            </div>
+          </div>
+          <ul>${(h.enchants || []).map((e) => `<li>${e}</li>`).join("")}</ul>
+        </div>`).join("");
+
+      const armadura = (d.armadura || []).map((h) => `
+        <div class="tool-card">
+          <div class="tool-head">
+            <div class="tool-emoji">${h.icon || "🛡️"}</div>
+            <div>
+              <h3>${h.nombre}</h3>
+              <div class="lvl">Nivel ${h.nivel || ""}</div>
+            </div>
+          </div>
+          <ul>${(h.enchants || []).map((e) => `<li>${e}</li>`).join("")}</ul>
+        </div>`).join("");
+
+      rangoRoot.innerHTML = `
+        <section class="rank-hero">
+          <div class="container rank-hero-inner">
+            <div>
+              <a class="rank-back" href="${(rank.pagina || '').startsWith('kits/') ? '../kits.html' : '../rangos.html'}">← Volver al catálogo</a>
+              <h1>${d.titulo_hero || rank.nombre}</h1>
+              <div class="rank-sub">${d.subtitulo_hero || rank.apodo || ""}</div>
+              ${d.badge ? `<span class="rank-badge">${d.badge}</span>` : ""}
+            </div>
+            <div class="rank-price-card">
+              <div class="coin">🪙</div>
+              <div class="amount">${d.precio_label || (rank.precio + " USD")}</div>
+              <a class="btn-primary" href="${DISCORD}" target="_blank" rel="noopener">Comprar ahora</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="rank-section" style="padding-top:0;">
+          <div class="container">
+            <div class="rank-desc-card">
+              <h2>${d.descripcion_titulo || rank.nombre}</h2>
+              <p>${d.descripcion || rank.desc || ""}</p>
+            </div>
+          </div>
+        </section>
+
+        ${obtendras ? `
+        <section class="rank-section">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Incluido</span>
+              <h2>Obtendrás</h2>
+            </div>
+            <div class="rank-grid">${obtendras}</div>
+          </div>
+        </section>` : ""}
+
+        ${comandos ? `
+        <section class="rank-section">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Comandos</span>
+              <h2>Beneficios incluidos</h2>
+            </div>
+            <div class="rank-grid">${comandos}</div>
+          </div>
+        </section>` : ""}
+
+        ${recompensas ? `
+        <section class="rank-section">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Al comprar</span>
+              <h2>Recompensa inicial</h2>
+            </div>
+            <div class="rank-reward-grid">${recompensas}</div>
+          </div>
+        </section>` : ""}
+
+        ${recompensas10 ? `
+        <section class="rank-section">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Recurrente</span>
+              <h2>Recompensa cada 10 días</h2>
+              <div class="rank-timer" style="margin-top:1rem;">⏱ Disponible cada 10 días</div>
+            </div>
+            <div class="rank-reward-grid">${recompensas10}</div>
+          </div>
+        </section>` : ""}
+
+        ${herramientas ? `
+        <section class="rank-section">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Equipo</span>
+              <h2>Herramientas nivel ${(d.herramientas[0] && d.herramientas[0].nivel) || ""}</h2>
+            </div>
+            <div class="tool-grid">${herramientas}</div>
+          </div>
+        </section>` : ""}
+
+        ${armadura ? `
+        <section class="rank-section">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Equipo</span>
+              <h2>Armadura nivel ${(d.armadura[0] && d.armadura[0].nivel) || (d.herramientas[0] && d.herramientas[0].nivel) || ""}</h2>
+            </div>
+            <div class="tool-grid">${armadura}</div>
+          </div>
+        </section>` : ""}
+
+        <section class="rank-section">
+          <div class="container">
+            <div class="cta-final">
+              <span class="eyebrow">¿Listo?</span>
+              <h2>Consigue ${d.titulo_hero || rank.nombre}</h2>
+              <p>Abre un ticket en Discord y el staff te entrega tu compra en minutos.</p>
+              <div class="hero-cta">
+                <a class="btn-primary" href="${DISCORD}" target="_blank" rel="noopener">Comprar en Discord</a>
+                <a class="btn-ghost" href="${(rank.pagina || '').startsWith('kits/') ? '../kits.html' : '../rangos.html'}">Ver catálogo</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+      wireDiscordLinks(rangoRoot);
     }
   }
 

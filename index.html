@@ -20,8 +20,11 @@
       <a href="index.html" class="active">Inicio</a>
       <a href="rangos.html">Rangos</a>
       <a href="kits.html">Kits</a>
+      <a href="cosmeticos.html">Cosméticos</a>
+      <a href="otros.html">Otros</a>
       <a href="wiki/index.html">Wiki</a>
       <a href="staff.html">Staff</a>
+      <a href="#calculadora">Calculadora</a>
       <a href="index.html#como-comprar">Cómo comprar</a>
       <a class="btn-discord" data-discord-link href="https://discord.com/invite/xyCjghxMJR" target="_blank" rel="noopener">Únete al Discord</a>
     </nav>
@@ -37,41 +40,37 @@
     <div class="container hero-inner">
       <div class="hero-copy">
         <span class="eyebrow">Servidor de Minecraft</span>
-        <h1>Cada compra<br>alimenta el <span class="grad">fénix</span><br>y el <span class="grad">árbol arcano</span></h1>
+        <h1 class="grad">NAXOCKC</h1>
         <p class="lead">
-          Bienvenido, aventurero. Los fondos recaudados en esta tienda cubren
-          los costos del servidor de NAXOCKC para que la comunidad siga
-          jugando sin interrupciones.
+          NAXOCKC es un servidor de Minecraft diseñado para ofrecer una experiencia
+          completa de supervivencia con contenido exclusivo, sistemas personalizados
+          y constantes actualizaciones. Jugabilidad estable y optimizada para
+          jugadores de Java y Bedrock, Premium y No Premium.
         </p>
-        <div class="hero-cta">
-          <a class="btn-primary" href="rangos.html">Ver rangos</a>
-          <a class="btn-ghost" href="kits.html">Ver kits</a>
-        </div>
-
-        <div class="ip-box" data-ip-box>
-          <span class="ip-label">IP del servidor</span>
-          <code>play.naxockc.uk</code>
-          <button type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-            Copiar
-          </button>
-        </div>
-
-        <div class="trust-row">
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
-            Pagos verificados por staff
+        <div class="server-info-stack">
+          <div class="server-meta" data-server-meta>
+            <span class="pill">Versión 1.21.6.1.2</span>
+            <span class="pill">Java &amp; Bedrock</span>
+            <span class="pill">Premium y No Premium</span>
           </div>
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg>
-            Entrega en 5–60 min
+          <div class="ip-box" data-ip-box data-ip-type="java">
+            <span class="ip-label">Java</span>
+            <code>naxockc.uk</code>
+            <button type="button" aria-label="Copiar IP Java">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+              Copiar
+            </button>
           </div>
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.4c-2.8-1.5-6.9-1.9-8.8-.4-1.9-1.5-6-1.1-8.8.4-1 3.9-.4 12.4 8.8 15.6 9.2-3.2 9.8-11.7 8.8-15.6z"/></svg>
-            Servidor activo 24/7
+          <div class="ip-box" data-ip-box data-ip-type="bedrock">
+            <span class="ip-label">Bedrock</span>
+            <code>naxockc:19999</code>
+            <button type="button" aria-label="Copiar IP Bedrock">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-      </div>
+</div>
       <div class="hero-mark">
         <img src="images/logo.png" alt="Fénix de hielo y árbol arcano — emblema de NAXOCKC">
       </div>
@@ -110,8 +109,8 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Destacado</span>
-        <h2>Lo más elegido por la comunidad</h2>
-        <p>Una selección de rangos y kits, directo desde el catálogo oficial.</p>
+        <h2>Productos destacados</h2>
+        <p>Una selección de rangos y kits del catálogo oficial de NAXOCKC.</p>
       </div>
       <div class="grid" data-render="destacados"></div>
     </div>
@@ -170,15 +169,55 @@
     </div>
   </section>
 
-  <!-- ============ TESTIMONIOS ============ -->
-  <section>
+  <!-- ============ CALCULADORA ============ -->
+  <section id="calculadora">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Comunidad</span>
-        <h2>Lo que dice la comunidad</h2>
-        <p>Opiniones de jugadores que ya apoyaron al servidor. Edítalas en <code>js/data.js</code>.</p>
+        <span class="eyebrow">Herramienta</span>
+        <h2>Calculadora de compra</h2>
+        <p>Selecciona productos, aplica un código de descuento y revisa el total antes de abrir tu ticket en Discord.</p>
       </div>
-      <div class="testimonials" data-render="testimonios"></div>
+      <div class="calc-shell" data-calc>
+        <div class="calc-grid">
+          <div class="calc-panel glass-card">
+            <h3>Tu pedido</h3>
+            <label class="calc-label">Nickname
+              <input type="text" data-calc-nick placeholder="Tu nick de Minecraft" maxlength="24" autocomplete="off">
+            </label>
+            <label class="calc-label">Añadir producto
+              <select data-calc-product>
+                <option value="">Selecciona un producto…</option>
+              </select>
+            </label>
+            <div class="calc-add-row">
+              <label class="calc-label qty">Cantidad
+                <input type="number" data-calc-qty min="1" max="99" value="1">
+              </label>
+              <button type="button" class="btn-primary" data-calc-add>Añadir</button>
+            </div>
+            <div class="calc-cart" data-calc-cart></div>
+            <label class="calc-label">Código de descuento
+              <div class="calc-code-row">
+                <input type="text" data-calc-code placeholder="Ej. WELCOME10" autocomplete="off">
+                <button type="button" class="btn-ghost" data-calc-apply>Aplicar</button>
+              </div>
+            </label>
+            <p class="calc-code-msg" data-calc-code-msg hidden></p>
+          </div>
+          <div class="calc-summary glass-card">
+            <h3>Resumen</h3>
+            <dl class="calc-dl">
+              <div><dt>Nickname</dt><dd data-sum-nick>—</dd></div>
+              <div><dt>Productos</dt><dd data-sum-items>Ninguno</dd></div>
+              <div><dt>Subtotal</dt><dd data-sum-sub>$0.00 USD</dd></div>
+              <div><dt>Descuento</dt><dd data-sum-disc>—</dd></div>
+              <div class="total"><dt>Total final</dt><dd data-sum-total>$0.00 USD</dd></div>
+            </dl>
+            <button type="button" class="btn-primary calc-submit" data-calc-submit>Calcular compra</button>
+            <a class="btn-ghost calc-discord" data-discord-link href="https://discord.com/invite/xyCjghxMJR" target="_blank" rel="noopener">Continuar en Discord</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -186,15 +225,14 @@
   <section id="aliados">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Comunidad</span>
+        <span class="eyebrow">Aliados</span>
         <h2>Servidores aliados</h2>
-        <p>Comunidades con las que colaboramos. Edítalas en <code>js/data.js</code>.</p>
+        <p>Proyectos con los que colaboramos de forma oficial.</p>
       </div>
       <div class="aliados-grid" data-render="aliados"></div>
     </div>
   </section>
-
-  <!-- ============ FAQ ============ -->
+<!-- ============ FAQ ============ -->
   <section>
     <div class="container">
       <div class="section-head">
@@ -238,16 +276,23 @@
         <ul class="links">
           <li><a href="rangos.html">Rangos</a></li>
           <li><a href="kits.html">Kits</a></li>
+          <li><a href="cosmeticos.html">Cosméticos</a></li>
+          <li><a href="otros.html">Otros</a></li>
           <li><a href="index.html#como-comprar">Cómo comprar</a></li>
         </ul>
       </div>
       <div>
         <h4>Comunidad</h4>
         <ul class="links">
-          <li><a href="wiki/index.html">Wiki del servidor</a></li>
           <li><a href="staff.html">Staff</a></li>
-          <li><a data-discord-link href="https://discord.com/invite/xyCjghxMJR" target="_blank" rel="noopener">Discord oficial</a></li>
+          <li><a href="wiki/index.html">Wiki</a></li>
+          <li><a href="index.html#aliados">Servidores aliados</a></li>
+          <li><a data-discord-link href="https://discord.com/invite/xyCjghxMJR" target="_blank" rel="noopener">Discord</a></li>
         </ul>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <div class="footer-socials" data-render="socials"></div>
       </div>
     </div>
     <div class="legal">

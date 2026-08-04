@@ -22,7 +22,45 @@
    1. DATOS BÁSICOS DEL SERVIDOR
    ---------------------------------------------------------------- */
 const DISCORD_URL = "https://discord.com/invite/xyCjghxMJR";
-const SERVER_IP    = "play.naxockc.uk"; // la IP que ven los jugadores para conectarse
+const SERVER_IP    = "naxockc.uk";
+const BEDROCK_IP   = "naxockc";
+const BEDROCK_PORT = "19999";
+const SERVER_VERSION = "1.21.6.1.2";
+const SERVER_PLATFORMS = "Java y Bedrock · Premium y No Premium";
+
+/* ----------------------------------------------------------------
+   CÓDIGOS DE DESCUENTO (calculadora)
+   Solo edita este objeto: clave = código, valor = % de descuento
+   ---------------------------------------------------------------- */
+const DISCOUNT_CODES = {
+  "WELCOME10": 10,
+  "NAXO20": 20,
+  "CKC15": 15,
+};
+
+/* ----------------------------------------------------------------
+   REDES SOCIALES — edita solo los enlaces (href)
+   ---------------------------------------------------------------- */
+/* ----------------------------------------------------------------
+   PIE DE PÁGINA — Comunidad (misma lista en todas las páginas)
+   Edita solo href para cambiar los enlaces.
+   ---------------------------------------------------------------- */
+const FOOTER_COMUNIDAD = [
+  { nombre: "Staff",              href: "staff.html", internal: true },
+  { nombre: "Wiki",               href: "wiki/index.html", internal: true },
+  { nombre: "Servidores aliados", href: "index.html#aliados", internal: true },
+  { nombre: "Discord",            href: DISCORD_URL, external: true },
+  { nombre: "Facebook",           href: "#", external: true },
+  { nombre: "TikTok",             href: "#", external: true },
+  { nombre: "WhatsApp",           href: "#", external: true },
+  { nombre: "Instagram",          href: "#", external: true },
+];
+
+/* Redes (opcional / legacy — la columna Comunidad del footer usa FOOTER_COMUNIDAD) */
+const SOCIALS = FOOTER_COMUNIDAD.filter((x) => !x.internal);
+
+const DISCORD_NOTIFY_ROLE = "<@&1255469438254190644>";
+
 
 
 /* ----------------------------------------------------------------
@@ -62,10 +100,9 @@ const PROMOS = [
    3. ESTADÍSTICAS (franja debajo del banner)
    ---------------------------------------------------------------- */
 const STATS = [
-  { n: "24/7", l: "Servidor activo" },
-  { n: "+2", l: "Rangos disponibles" },
-  { n: "+2", l: "Kits en catálogo" },
-  { n: "5–60min", l: "Tiempo de entrega" },
+  { icono: "estrella", label: "Disponible 24/7",         valor: "Siempre online" },
+  { icono: "rayo",     label: "Entrega de 5–60 minutos", valor: "Tras confirmar el pago" },
+  { icono: "luna",     label: "Buen ambiente",           valor: "Comunidad respetuosa" },
 ];
 
 
@@ -111,7 +148,9 @@ const STATS = [
 const RANGOS = [
   {
     nombre: "VIP",
-    apodo: "Rango Noble",
+    apodo: "Noble",
+    slug: "vip",
+    pagina: "rangos/vip.html",
     duracion: "Mensual",
     precio: "3.00",
     // precio_anterior: "5.00",   👈 descomenta esta línea para poner descuento
@@ -198,10 +237,79 @@ const RANGOS = [
         ],
       },
     ],
+    /* Datos enriquecidos para la página dedicada rangos/vip.html */
+    pagina_detalle: {
+      titulo_hero: "RANGO VIP",
+      subtitulo_hero: "Noble",
+      badge: "Mensual",
+      precio_label: "3.00 USD",
+      descripcion_titulo: "RANGO NOBLE",
+      descripcion: "El punto de partida perfecto para una experiencia de juego mejorada. Conviértete en un verdadero aventurero con el rango VIP y disfruta de increíbles ventajas exclusivas.",
+      obtendras: [
+        { titulo: "Prefijo [VIP] en Discord", desc: "Identificación VIP en el servidor de Discord." },
+        { titulo: "Prefijo [NOBLE] en el chat", desc: "Tu nombre destaca en el chat del juego." },
+        { titulo: "Prefijo [NOBLE] en el Tab", desc: "Visible en la lista de jugadores (tabulador)." },
+        { titulo: "Mayor soporte en Discord", desc: "Atención prioritaria del staff en tickets." },
+        { titulo: "Mayor soporte en el juego", desc: "Ayuda preferente dentro del servidor." },
+        { titulo: "44 Homes (/sethome)", desc: "Guarda hasta 44 puntos de teletransporte." },
+        { titulo: "Protección 70×70", desc: "Protege tu terreno con área 70×70." },
+        { titulo: "Máximo 20 protecciones", desc: "Puedes colocar hasta 20 claims." },
+      ],
+      comandos: [
+        { cmd: "/vault", nombre: "Bóvedas virtuales", desc: "10 bóvedas para guardar ítems." },
+        { cmd: "/afk", nombre: "Modo AFK", desc: "Marca tu estado ausente." },
+        { cmd: "/anvil", nombre: "Yunque virtual", desc: "Repara y combina sin yunque físico." },
+        { cmd: "/cartographytable", nombre: "Cartografía", desc: "Mesa de cartografía virtual." },
+        { cmd: "/enderchest", nombre: "EnderChest", desc: "Abre tu enderchest en cualquier lugar." },
+        { cmd: "/depth", nombre: "Profundidad", desc: "Mide el nivel Y actual." },
+        { cmd: "/fly", nombre: "Vuelo infinito", desc: "Vuela en zonas permitidas." },
+        { cmd: "/jump", nombre: "Súper salto", desc: "Salta más alto de lo normal." },
+        { cmd: "/repair", nombre: "Reparar", desc: "Repara ítems y armaduras." },
+      ],
+      recompensa: [
+        { item: "$25,000 Denares", icon: "💰" },
+        { item: "10 Escombros ancestrales", icon: "🪨" },
+        { item: "6 Bloques de diamante", icon: "💎" },
+        { item: "12 Bloques de oro", icon: "🟨" },
+        { item: "12 Bloques de hierro", icon: "⬜" },
+        { item: "6 Bloques de esmeralda", icon: "🟢" },
+        { item: "256 Botellas de XP", icon: "🧪" },
+        { item: "128 Manzanas doradas", icon: "🍎" },
+        { item: "128 Zanahorias doradas", icon: "🥕" },
+        { item: "Protección VIP 70×70", icon: "🛡️" },
+      ],
+      recompensa_10d: [
+        { item: "x3 Llaves Comunes", icon: "🔑" },
+        { item: "x3 Llaves Raras", icon: "🗝️" },
+        { item: "x3 Llaves Épicas", icon: "✨" },
+        { item: "x3 Llaves VIP", icon: "👑" },
+        { item: "x3 Gemas Demoníacas", icon: "😈" },
+        { item: "x3 Gemas Espirituales", icon: "👻" },
+        { item: "126 Botellas de XP", icon: "🧪" },
+        { item: "5,000 Denares", icon: "💰" },
+      ],
+      herramientas: [
+        { nombre: "Espada", nivel: 7, icon: "⚔️", enchants: ["Reparación", "Irrompibilidad", "Aspecto de Fuego", "Filo"] },
+        { nombre: "Pico", nivel: 7, icon: "⛏️", enchants: ["Eficiencia", "Irrompibilidad", "Reparación", "Fortuna / Toque Sedoso"] },
+        { nombre: "Hacha", nivel: 7, icon: "🪓", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Azada", nivel: 7, icon: "🌾", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Pala", nivel: 7, icon: "🪵", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Escudo", nivel: 7, icon: "🛡️", enchants: ["Reparación", "Irrompibilidad"] },
+        { nombre: "Arco", nivel: 7, icon: "🏹", enchants: ["Reparación", "Irrompibilidad", "Infinidad", "Fuego"] },
+      ],
+      armadura: [
+        { nombre: "Casco", nivel: 7, icon: "🪖", enchants: ["Irrompibilidad", "Reparación", "Protección", "Respiración"] },
+        { nombre: "Peto", nivel: 7, icon: "🦺", enchants: ["Irrompibilidad", "Reparación", "Protección"] },
+        { nombre: "Pantalón", nivel: 7, icon: "👖", enchants: ["Irrompibilidad", "Reparación", "Protección"] },
+        { nombre: "Botas", nivel: 7, icon: "👢", enchants: ["Irrompibilidad", "Reparación", "Protección", "Afinidad Acuática", "Caída de Pluma"] },
+      ],
+    },
   },
   {
     nombre: "VIP Básico",
-    apodo: "Rango Imperial",
+    apodo: "Imperial",
+    slug: "vip-basico",
+    pagina: "rangos/vip-basico.html",
     duracion: "Mensual",
     precio: "6.50",
     icono: "corona",
@@ -297,10 +405,88 @@ const RANGOS = [
         ],
       },
     ],
+    pagina_detalle: {
+      titulo_hero: "RANGO VIP BÁSICO",
+      subtitulo_hero: "Imperial",
+      badge: "Mensual",
+      precio_label: "6.50 USD",
+      descripcion_titulo: "RANGO IMPERIAL",
+      descripcion: "El punto de partida perfecto para una experiencia de juego mejorada. Conviértete en un verdadero aventurero con el rango VIP y disfruta de increíbles ventajas exclusivas.",
+      obtendras: [
+        { titulo: "Prefijo [VIP] en Discord", desc: "Identificación VIP en el servidor de Discord." },
+        { titulo: "Prefijo [IMPERIAL] en el chat", desc: "Tu nombre destaca en el chat del juego." },
+        { titulo: "Prefijo [IMPERIAL] en el Tab", desc: "Visible en la lista de jugadores (tabulador)." },
+        { titulo: "Mayor soporte en Discord", desc: "Atención prioritaria del staff en tickets." },
+        { titulo: "Mayor soporte en el juego", desc: "Ayuda preferente dentro del servidor." },
+        { titulo: "50 Homes (/sethome)", desc: "Guarda hasta 50 puntos de teletransporte." },
+        { titulo: "Protección 80×80", desc: "Protege tu terreno con área 80×80." },
+        { titulo: "Máximo 25 protecciones", desc: "Puedes colocar hasta 25 claims." },
+      ],
+      comandos: [
+        { cmd: "/vault", nombre: "Bóvedas virtuales", desc: "14 bóvedas para guardar ítems." },
+        { cmd: "/afk", nombre: "Modo AFK", desc: "Marca tu estado ausente." },
+        { cmd: "/anvil", nombre: "Yunque virtual", desc: "Repara y combina sin yunque físico." },
+        { cmd: "/cartographytable", nombre: "Cartografía", desc: "Mesa de cartografía virtual." },
+        { cmd: "/enderchest /ec", nombre: "EnderChest", desc: "Abre tu enderchest en cualquier lugar." },
+        { cmd: "/depth", nombre: "Profundidad", desc: "Mide el nivel Y actual." },
+        { cmd: "/fly", nombre: "Vuelo infinito", desc: "Vuela en zonas permitidas." },
+        { cmd: "/jump", nombre: "Súper salto", desc: "Salta más alto de lo normal." },
+        { cmd: "/repair", nombre: "Reparar", desc: "Repara ítems y armaduras." },
+        { cmd: "/repair all", nombre: "Reparar todo", desc: "Repara todo el inventario de una vez." },
+        { cmd: "/disposal", nombre: "Basurero virtual", desc: "Elimina ítems sin bloquear el inventario." },
+        { cmd: "Auto Pickup", nombre: "Auto Pickup", desc: "Recoge ítems automáticamente." },
+        { cmd: "/feed", nombre: "Saciar hambre", desc: "Restaura tu barra de comida." },
+        { cmd: "/workbench /craft", nombre: "Mesa de trabajo", desc: "Workbench virtual en cualquier lugar." },
+        { cmd: "/grindstone", nombre: "Grindstone", desc: "Muela virtual para desencantamientos." },
+        { cmd: "/home compass", nombre: "Brújula a home", desc: "Señala la dirección a tu home." },
+        { cmd: "/speed walk", nombre: "Velocidad al caminar", desc: "Camina más rápido." },
+        { cmd: "/top", nombre: "Teletransporte arriba", desc: "Sube a la superficie al instante." },
+      ],
+      recompensa: [
+        { item: "40.000 Denares", icon: "💰" },
+        { item: "20 Escombros ancestrales", icon: "🪨" },
+        { item: "12 Bloques de diamante", icon: "💎" },
+        { item: "24 Bloques de oro", icon: "🟨" },
+        { item: "24 Bloques de hierro", icon: "⬜" },
+        { item: "12 Bloques de esmeralda", icon: "🟢" },
+        { item: "256 Botellas de XP", icon: "🧪" },
+        { item: "128 Manzanas doradas", icon: "🍎" },
+        { item: "128 Zanahorias doradas", icon: "🥕" },
+        { item: "Protección 80×80", icon: "🛡️" },
+      ],
+      recompensa_10d: [
+        { item: "x5 Llaves Comunes", icon: "🔑" },
+        { item: "x5 Llaves Raras", icon: "🗝️" },
+        { item: "x5 Llaves Épicas", icon: "✨" },
+        { item: "x5 Llaves VIP", icon: "👑" },
+        { item: "x4 Gemas Demoníacas", icon: "😈" },
+        { item: "x4 Gemas Espirituales", icon: "👻" },
+        { item: "x4 Gemas Áuricas", icon: "🌟" },
+        { item: "126 Botellas de XP", icon: "🧪" },
+        { item: "5.000 Denares", icon: "💰" },
+      ],
+      herramientas: [
+        { nombre: "Espada", nivel: 8, icon: "⚔️", enchants: ["Reparación", "Irrompibilidad", "Aspecto de Fuego", "Filo"] },
+        { nombre: "Pico", nivel: 8, icon: "⛏️", enchants: ["Eficiencia", "Irrompibilidad", "Reparación", "Fortuna / Toque Sedoso"] },
+        { nombre: "Hacha", nivel: 8, icon: "🪓", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Azada", nivel: 8, icon: "🌾", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Pala", nivel: 8, icon: "🪵", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Escudo", nivel: 8, icon: "🛡️", enchants: ["Reparación", "Irrompibilidad"] },
+        { nombre: "Arco", nivel: 8, icon: "🏹", enchants: ["Reparación", "Irrompibilidad", "Infinidad", "Fuego"] },
+      ],
+      armadura: [
+        { nombre: "Casco", nivel: 8, icon: "🪖", enchants: ["Irrompibilidad", "Reparación", "Protección", "Respiración"] },
+        { nombre: "Peto", nivel: 8, icon: "🦺", enchants: ["Irrompibilidad", "Reparación", "Protección"] },
+        { nombre: "Pantalón", nivel: 8, icon: "👖", enchants: ["Irrompibilidad", "Reparación", "Protección"] },
+        { nombre: "Botas", nivel: 8, icon: "👢", enchants: ["Irrompibilidad", "Reparación", "Protección", "Afinidad Acuática", "Caída de Pluma"] },
+      ],
+    },
   },
   {
     nombre: "VIP Élite",
-    apodo: "Rango Emperador",
+    apodo: "Emperador",
+    slug: "vip-elite",
+    pagina: "rangos/vip-elite.html",
     duracion: "Mensual",
     precio: "9.50",
     icono: "gema",
@@ -332,17 +518,17 @@ const RANGOS = [
           "Modo AFK → /afk",
           "Anvil Virtual → /anvil",
           "Cartography Table Virtual → /cartographytable",
-          "EnderChest en cualquier lugar → /enderchest → /ec",
-          "Medir profundidad (Y-level) → /depth",
+          "EnderChest → /enderchest → /ec",
+          "Medir profundidad → /depth",
           "Vuelo infinito → /fly",
           "Súper salto → /jump",
-          "Reparar ítems y armaduras → /repair",
+          "Reparar ítems → /repair",
           "Reparar todo → /repair all",
           "Basurero Virtual → /disposal",
           "Auto Pickup (Full Pickup)",
           "Saciar hambre → /feed",
-          "Workbench Virtual → /workbench → /craft",
-          "Grindstone Virtual → /grindstone",
+          "Workbench → /workbench → /craft",
+          "Grindstone → /grindstone",
           "Brújula hacia tu home → /home compass",
           "Velocidad al caminar → /speed walk",
           "Teletransportarse arriba → /top",
@@ -403,10 +589,95 @@ const RANGOS = [
         ],
       },
     ],
+    pagina_detalle: {
+      titulo_hero: "RANGO VIP ÉLITE",
+      subtitulo_hero: "Emperador",
+      badge: "Mensual",
+      precio_label: "9.50 USD",
+      descripcion_titulo: "RANGO EMPERADOR",
+      descripcion: "El punto de partida perfecto para una experiencia de juego mejorada. Conviértete en un verdadero aventurero con el rango VIP y disfruta de increíbles ventajas exclusivas.",
+      obtendras: [
+        { titulo: "Prefijo [VIP] en Discord", desc: "Identificación VIP en el servidor de Discord." },
+        { titulo: "Prefijo [EMPERADOR] en el chat", desc: "Tu nombre destaca en el chat del juego." },
+        { titulo: "Prefijo [EMPERADOR] en el Tab", desc: "Visible en la lista de jugadores (tabulador)." },
+        { titulo: "Mayor soporte en Discord", desc: "Atención prioritaria del staff en tickets." },
+        { titulo: "Mayor soporte en el juego", desc: "Ayuda preferente dentro del servidor." },
+        { titulo: "56 Homes (/sethome)", desc: "Guarda hasta 56 puntos de teletransporte." },
+        { titulo: "Protección 90×90", desc: "Protege tu terreno con área 90×90." },
+        { titulo: "Máximo 35 protecciones", desc: "Puedes colocar hasta 35 claims." },
+      ],
+      comandos: [
+        { cmd: "/vault", nombre: "Bóvedas virtuales", desc: "20 bóvedas para guardar ítems." },
+        { cmd: "/afk", nombre: "Modo AFK", desc: "Marca tu estado ausente." },
+        { cmd: "/anvil", nombre: "Yunque virtual", desc: "Repara y combina sin yunque físico." },
+        { cmd: "/cartographytable", nombre: "Cartografía", desc: "Mesa de cartografía virtual." },
+        { cmd: "/enderchest /ec", nombre: "EnderChest", desc: "Abre tu enderchest en cualquier lugar." },
+        { cmd: "/depth", nombre: "Profundidad", desc: "Mide el nivel Y actual." },
+        { cmd: "/fly", nombre: "Vuelo infinito", desc: "Vuela en zonas permitidas." },
+        { cmd: "/jump", nombre: "Súper salto", desc: "Salta más alto de lo normal." },
+        { cmd: "/repair", nombre: "Reparar", desc: "Repara ítems y armaduras." },
+        { cmd: "/repair all", nombre: "Reparar todo", desc: "Repara todo el inventario de una vez." },
+        { cmd: "/disposal", nombre: "Basurero virtual", desc: "Elimina ítems sin bloquear el inventario." },
+        { cmd: "Auto Pickup", nombre: "Auto Pickup", desc: "Recoge ítems automáticamente." },
+        { cmd: "/feed", nombre: "Saciar hambre", desc: "Restaura tu barra de comida." },
+        { cmd: "/workbench /craft", nombre: "Mesa de trabajo", desc: "Workbench virtual en cualquier lugar." },
+        { cmd: "/grindstone", nombre: "Grindstone", desc: "Muela virtual para desencantamientos." },
+        { cmd: "/home compass", nombre: "Brújula a home", desc: "Señala la dirección a tu home." },
+        { cmd: "/speed walk", nombre: "Velocidad al caminar", desc: "Camina más rápido." },
+        { cmd: "/top", nombre: "Teletransporte arriba", desc: "Sube a la superficie al instante." },
+        { cmd: "/bigtree", nombre: "Generar BigTree", desc: "Genera un árbol grande." },
+        { cmd: "/recipe", nombre: "Ver recetas", desc: "Consulta recetas de crafteo." },
+        { cmd: "/book", nombre: "Crear libros", desc: "Crea libros escritos." },
+        { cmd: "/book author", nombre: "Autor de libros", desc: "Cambia el autor de un libro." },
+        { cmd: "/heal", nombre: "Curarse", desc: "Restaura tu vida al instante." },
+        { cmd: "/condense", nombre: "Condensar ítems", desc: "Compacta minerales en bloques." },
+        { cmd: "/smithingtable", nombre: "Smithing Table", desc: "Mesa de herrería virtual." },
+      ],
+      recompensa: [
+        { item: "$55,000 Denares", icon: "💰" },
+        { item: "30 Escombros ancestrales", icon: "🪨" },
+        { item: "18 Bloques de diamante", icon: "💎" },
+        { item: "32 Bloques de oro", icon: "🟨" },
+        { item: "32 Bloques de hierro", icon: "⬜" },
+        { item: "18 Bloques de esmeralda", icon: "🟢" },
+        { item: "256 Botellas de XP", icon: "🧪" },
+        { item: "128 Manzanas doradas", icon: "🍎" },
+        { item: "128 Zanahorias doradas", icon: "🥕" },
+        { item: "Protección VIP 90×90", icon: "🛡️" },
+      ],
+      recompensa_10d: [
+        { item: "x7 Llaves Comunes", icon: "🔑" },
+        { item: "x7 Llaves Raras", icon: "🗝️" },
+        { item: "x7 Llaves Épicas", icon: "✨" },
+        { item: "x7 Llaves VIP", icon: "👑" },
+        { item: "x6 Gemas Demoníacas", icon: "😈" },
+        { item: "x6 Gemas Espirituales", icon: "👻" },
+        { item: "x6 Gemas Áuricas", icon: "🌟" },
+        { item: "126 Botellas de XP", icon: "🧪" },
+        { item: "5.000 Denares", icon: "💰" },
+      ],
+      herramientas: [
+        { nombre: "Espada", nivel: 9, icon: "⚔️", enchants: ["Reparación", "Irrompibilidad", "Aspecto de Fuego", "Filo"] },
+        { nombre: "Pico", nivel: 9, icon: "⛏️", enchants: ["Eficiencia", "Irrompibilidad", "Reparación", "Fortuna / Toque Sedoso"] },
+        { nombre: "Hacha", nivel: 9, icon: "🪓", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Azada", nivel: 9, icon: "🌾", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Pala", nivel: 9, icon: "🪵", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Escudo", nivel: 9, icon: "🛡️", enchants: ["Reparación", "Irrompibilidad"] },
+        { nombre: "Arco", nivel: 9, icon: "🏹", enchants: ["Reparación", "Irrompibilidad", "Infinidad", "Fuego"] },
+      ],
+      armadura: [
+        { nombre: "Casco", nivel: 9, icon: "🪖", enchants: ["Irrompibilidad", "Reparación", "Protección", "Respiración"] },
+        { nombre: "Peto", nivel: 9, icon: "🦺", enchants: ["Irrompibilidad", "Reparación", "Protección"] },
+        { nombre: "Pantalón", nivel: 9, icon: "👖", enchants: ["Irrompibilidad", "Reparación", "Protección"] },
+        { nombre: "Botas", nivel: 9, icon: "👢", enchants: ["Irrompibilidad", "Reparación", "Protección", "Afinidad Acuática", "Caída de Pluma"] },
+      ],
+    },
   },
   {
     nombre: "VIP Premium",
-    apodo: "Rango Divinidad",
+    apodo: "Divinidad",
+    slug: "vip-premium",
+    pagina: "rangos/vip-premium.html",
     duracion: "Mensual",
     precio: "13.50",
     icono: "corona",
@@ -416,7 +687,7 @@ const RANGOS = [
       "64 Homes disponibles /sethome",
       "Protección de terrenos 100×100 (máx. 45)",
       "30 Bóvedas Virtuales",
-      "Curar y alimentar a otros jugadores",
+      "/near, /customtext y curar/feed a otros",
     ],
     detalle_secciones: [
       {
@@ -438,17 +709,17 @@ const RANGOS = [
           "Modo AFK → /afk",
           "Anvil Virtual → /anvil",
           "Cartography Table Virtual → /cartographytable",
-          "EnderChest en cualquier lugar → /enderchest → /ec",
-          "Medir profundidad (Y-level) → /depth",
+          "EnderChest → /enderchest → /ec",
+          "Medir profundidad → /depth",
           "Vuelo infinito → /fly",
           "Súper salto → /jump",
-          "Reparar ítems y armaduras → /repair",
+          "Reparar ítems → /repair",
           "Reparar todo → /repair all",
           "Basurero Virtual → /disposal",
           "Auto Pickup (Full Pickup)",
           "Saciar hambre → /feed",
-          "Workbench Virtual → /workbench → /craft",
-          "Grindstone Virtual → /grindstone",
+          "Workbench → /workbench → /craft",
+          "Grindstone → /grindstone",
           "Brújula hacia tu home → /home compass",
           "Velocidad al caminar → /speed walk",
           "Teletransportarse arriba → /top",
@@ -513,6 +784,93 @@ const RANGOS = [
         ],
       },
     ],
+    pagina_detalle: {
+      titulo_hero: "RANGO VIP PREMIUM",
+      subtitulo_hero: "Divinidad",
+      badge: "Mensual",
+      precio_label: "13.50 USD",
+      descripcion_titulo: "RANGO DIVINIDAD",
+      descripcion: "El punto de partida perfecto para una experiencia de juego mejorada. Conviértete en un verdadero aventurero con el rango VIP y disfruta de increíbles ventajas exclusivas.",
+      obtendras: [
+        { titulo: "Prefijo [VIP] en Discord", desc: "Identificación VIP en el servidor de Discord." },
+        { titulo: "Prefijo [DIVINIDAD] en el chat", desc: "Tu nombre destaca en el chat del juego." },
+        { titulo: "Prefijo [DIVINIDAD] en el Tab", desc: "Visible en la lista de jugadores (tabulador)." },
+        { titulo: "Mayor soporte en Discord", desc: "Atención prioritaria del staff en tickets." },
+        { titulo: "Mayor soporte en el juego", desc: "Ayuda preferente dentro del servidor." },
+        { titulo: "64 Homes (/sethome)", desc: "Guarda hasta 64 puntos de teletransporte." },
+        { titulo: "Protección 100×100", desc: "Protege tu terreno con área 100×100." },
+        { titulo: "Máximo 45 protecciones", desc: "Puedes colocar hasta 45 claims." },
+      ],
+      comandos: [
+        { cmd: "/vault", nombre: "Bóvedas virtuales", desc: "30 bóvedas para guardar ítems." },
+        { cmd: "/afk", nombre: "Modo AFK", desc: "Marca tu estado ausente." },
+        { cmd: "/anvil", nombre: "Yunque virtual", desc: "Repara y combina sin yunque físico." },
+        { cmd: "/cartographytable", nombre: "Cartografía", desc: "Mesa de cartografía virtual." },
+        { cmd: "/enderchest /ec", nombre: "EnderChest", desc: "Abre tu enderchest en cualquier lugar." },
+        { cmd: "/depth", nombre: "Profundidad", desc: "Mide el nivel Y actual." },
+        { cmd: "/fly", nombre: "Vuelo infinito", desc: "Vuela en zonas permitidas." },
+        { cmd: "/jump", nombre: "Súper salto", desc: "Salta más alto de lo normal." },
+        { cmd: "/repair", nombre: "Reparar", desc: "Repara ítems y armaduras." },
+        { cmd: "/repair all", nombre: "Reparar todo", desc: "Repara todo el inventario de una vez." },
+        { cmd: "/disposal", nombre: "Basurero virtual", desc: "Elimina ítems sin bloquear el inventario." },
+        { cmd: "Auto Pickup", nombre: "Auto Pickup", desc: "Recoge ítems automáticamente." },
+        { cmd: "/feed", nombre: "Saciar hambre", desc: "Restaura tu barra de comida." },
+        { cmd: "/workbench /craft", nombre: "Mesa de trabajo", desc: "Workbench virtual en cualquier lugar." },
+        { cmd: "/grindstone", nombre: "Grindstone", desc: "Muela virtual para desencantamientos." },
+        { cmd: "/home compass", nombre: "Brújula a home", desc: "Señala la dirección a tu home." },
+        { cmd: "/speed walk", nombre: "Velocidad al caminar", desc: "Camina más rápido." },
+        { cmd: "/top", nombre: "Teletransporte arriba", desc: "Sube a la superficie al instante." },
+        { cmd: "/bigtree", nombre: "Generar BigTree", desc: "Genera un árbol grande." },
+        { cmd: "/recipe", nombre: "Ver recetas", desc: "Consulta recetas de crafteo." },
+        { cmd: "/book", nombre: "Crear libros", desc: "Crea libros escritos." },
+        { cmd: "/book author", nombre: "Autor de libros", desc: "Cambia el autor de un libro." },
+        { cmd: "/heal", nombre: "Curarse", desc: "Restaura tu vida al instante." },
+        { cmd: "/condense", nombre: "Condensar ítems", desc: "Compacta minerales en bloques." },
+        { cmd: "/smithingtable", nombre: "Smithing Table", desc: "Mesa de herrería virtual." },
+        { cmd: "/near", nombre: "Jugadores cercanos", desc: "Lista jugadores cerca de ti." },
+        { cmd: "/customtext", nombre: "CustomText", desc: "Texto personalizable en el chat." },
+        { cmd: "/feed <jugador>", nombre: "Dar comida a otros", desc: "Sacia el hambre de otro jugador." },
+        { cmd: "/heal <jugador>", nombre: "Curar a otros", desc: "Cura a otro jugador." },
+      ],
+      recompensa: [
+        { item: "$58,000 Denares", icon: "💰" },
+        { item: "40 Escombros ancestrales", icon: "🪨" },
+        { item: "30 Bloques de diamante", icon: "💎" },
+        { item: "42 Bloques de oro", icon: "🟨" },
+        { item: "42 Bloques de hierro", icon: "⬜" },
+        { item: "30 Bloques de esmeralda", icon: "🟢" },
+        { item: "256 Botellas de XP", icon: "🧪" },
+        { item: "128 Manzanas doradas", icon: "🍎" },
+        { item: "128 Zanahorias doradas", icon: "🥕" },
+        { item: "Protección VIP 100×100", icon: "🛡️" },
+      ],
+      recompensa_10d: [
+        { item: "x10 Llaves Comunes", icon: "🔑" },
+        { item: "x10 Llaves Raras", icon: "🗝️" },
+        { item: "x10 Llaves Épicas", icon: "✨" },
+        { item: "x10 Llaves VIP", icon: "👑" },
+        { item: "x8 Gemas Demoníacas", icon: "😈" },
+        { item: "x8 Gemas Espirituales", icon: "👻" },
+        { item: "x8 Gemas Áuricas", icon: "🌟" },
+        { item: "126 Botellas de XP", icon: "🧪" },
+        { item: "5.000 Denares", icon: "💰" },
+      ],
+      herramientas: [
+        { nombre: "Espada", nivel: 10, icon: "⚔️", enchants: ["Reparación", "Irrompibilidad", "Aspecto de Fuego", "Filo"] },
+        { nombre: "Pico", nivel: 10, icon: "⛏️", enchants: ["Eficiencia", "Irrompibilidad", "Reparación", "Fortuna / Toque Sedoso"] },
+        { nombre: "Hacha", nivel: 10, icon: "🪓", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Azada", nivel: 10, icon: "🌾", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Pala", nivel: 10, icon: "🪵", enchants: ["Eficiencia", "Irrompibilidad", "Reparación"] },
+        { nombre: "Escudo", nivel: 10, icon: "🛡️", enchants: ["Reparación", "Irrompibilidad"] },
+        { nombre: "Arco", nivel: 10, icon: "🏹", enchants: ["Reparación", "Irrompibilidad", "Infinidad", "Fuego"] },
+      ],
+      armadura: [
+        { nombre: "Casco", nivel: 10, icon: "🪖", enchants: ["Irrompibilidad", "Reparación", "Protección", "Respiración"] },
+        { nombre: "Peto", nivel: 10, icon: "🦺", enchants: ["Irrompibilidad", "Reparación", "Protección"] },
+        { nombre: "Pantalón", nivel: 10, icon: "👖", enchants: ["Irrompibilidad", "Reparación", "Protección"] },
+        { nombre: "Botas", nivel: 10, icon: "👢", enchants: ["Irrompibilidad", "Reparación", "Protección", "Afinidad Acuática", "Caída de Pluma"] },
+      ],
+    },
   },
   // 👆 Copia un bloque completo { ... } y pégalo aquí para agregar otro rango
 ];
@@ -528,150 +886,400 @@ const RANGOS = [
    ---------------------------------------------------------------- */
 const KITS = [
   {
-    id: "kit1",
-    nombre: "Kit Básico Guardián",
-    tipo: "Normal",
+    id: "kit-basico",
+    nombre: "Kit Básico",
+    apodo: "Guardian",
+    slug: "kit-basico",
+    pagina: "kits/basico.html",
+    tipo: "Kit",
     precio: "3.50",
     icono: "cofre",
     destacado: false,
-    desc: "Equipo esencial para sobrevivir tus primeras noches con confianza.",
+    desc: "El inicio de tu leyenda. Equipo esencial para quienes juran proteger el reino con honor.",
     beneficios: [
-      "Set de armadura de hierro",
-      "Espada encantada básica",
-      "16 barras de pan",
-      "Herramientas de hierro",
+      "Armadura Protección VIII",
+      "Espada Filo VIII",
+      "Herramientas Eficiencia VIII",
+      "Extras y llaves incluidas",
     ],
+    pagina_detalle: {
+      titulo_hero: "KIT BÁSICO",
+      subtitulo_hero: "Guardian",
+      badge: "Kit",
+      precio_label: "3.50 USD",
+      descripcion_titulo: "El inicio de tu leyenda",
+      descripcion: "Equipo esencial para quienes juran proteger el reino con honor.",
+      obtendras: [],
+      comandos: [],
+      recompensa: [
+        { item: "Manzana Dorada ×94", icon: "🍎" },
+        { item: "Zanahoria Dorada ×94", icon: "🥕" },
+        { item: "10 Escombros Ancestrales", icon: "🪨" },
+        { item: "6 Bloques de Diamante", icon: "💎" },
+        { item: "12 Bloques de Oro", icon: "🟨" },
+        { item: "12 Bloques de Hierro", icon: "⬜" },
+        { item: "6 Bloques de Esmeralda", icon: "🟢" },
+        { item: "x3 Llaves Comunes", icon: "🔑" },
+        { item: "x3 Llaves Raras", icon: "🗝️" },
+        { item: "x3 Llaves Épicas", icon: "✨" },
+      ],
+      recompensa_10d: [],
+      herramientas: [
+        { nombre: "Espada", nivel: 8, icon: "⚔️", enchants: ["Filo VIII", "Aspecto de Fuego VIII", "Reparación VIII", "Irrompibilidad VIII"] },
+        { nombre: "Pico", nivel: 8, icon: "⛏️", enchants: ["Eficiencia VIII", "Reparación VIII", "Irrompibilidad VIII"] },
+        { nombre: "Hacha", nivel: 8, icon: "🪓", enchants: ["Eficiencia VIII", "Reparación VIII", "Irrompibilidad VIII"] },
+        { nombre: "Pala", nivel: 8, icon: "🪵", enchants: ["Eficiencia VIII", "Reparación VIII", "Irrompibilidad VIII"] },
+        { nombre: "Escudo", nivel: 8, icon: "🛡️", enchants: ["Reparación VIII", "Irrompibilidad VIII"] },
+        { nombre: "Arco", nivel: 8, icon: "🏹", enchants: ["Reparación VIII", "Irrompibilidad VIII"] },
+      ],
+      armadura: [
+        { nombre: "Casco", nivel: 8, icon: "🪖", enchants: ["Protección VIII", "Reparación VIII", "Irrompibilidad VIII"] },
+        { nombre: "Peto", nivel: 8, icon: "🦺", enchants: ["Protección VIII", "Reparación VIII", "Irrompibilidad VIII"] },
+        { nombre: "Pantalón", nivel: 8, icon: "👖", enchants: ["Protección VIII", "Reparación VIII", "Irrompibilidad VIII"] },
+        { nombre: "Botas", nivel: 8, icon: "👢", enchants: ["Protección VIII", "Reparación VIII", "Irrompibilidad VIII"] },
+      ],
+    },
   },
   {
-    id: "kit3",
-    nombre: "Kit Premium Guardián",
-    tipo: "Normal",
-    precio: "8.50",
-    precio_anterior: "10.00",
+    id: "kit-elite",
+    nombre: "Kit Élite",
+    apodo: "Guardian",
+    slug: "kit-elite",
+    pagina: "kits/elite.html",
+    tipo: "Kit",
+    precio: "5.50",
     icono: "gema",
     destacado: true,
-    desc: "Equipo avanzado para quienes buscan dominar el servidor desde el día uno.",
+    desc: "Poder y maestría. Armadura reforzada para el guerrero que no conoce el miedo.",
     beneficios: [
-      "Set de armadura de diamante encantada",
-      "Espada legendaria + arco élfico",
-      "Bloques de recursos iniciales",
-      "Pociones de combate y regeneración",
+      "Armadura Protección IX",
+      "Espada Filo IX",
+      "Herramientas Eficiencia IX",
+      "Extras y llaves incluidas",
     ],
+    pagina_detalle: {
+      titulo_hero: "KIT ÉLITE",
+      subtitulo_hero: "Guardian",
+      badge: "Kit",
+      precio_label: "5.50 USD",
+      descripcion_titulo: "Poder y maestría",
+      descripcion: "Armadura reforzada para el guerrero que no conoce el miedo.",
+      obtendras: [],
+      comandos: [],
+      recompensa: [
+        { item: "Manzana Dorada ×94", icon: "🍎" },
+        { item: "Zanahoria Dorada ×94", icon: "🥕" },
+        { item: "10 Escombros Ancestrales", icon: "🪨" },
+        { item: "6 Bloques de Diamante", icon: "💎" },
+        { item: "12 Bloques de Oro", icon: "🟨" },
+        { item: "12 Bloques de Hierro", icon: "⬜" },
+        { item: "6 Bloques de Esmeralda", icon: "🟢" },
+        { item: "x3 Llaves Comunes", icon: "🔑" },
+        { item: "x3 Llaves Raras", icon: "🗝️" },
+        { item: "x3 Llaves Épicas", icon: "✨" },
+      ],
+      recompensa_10d: [],
+      herramientas: [
+        { nombre: "Espada", nivel: 9, icon: "⚔️", enchants: ["Filo IX", "Aspecto de Fuego IX", "Reparación IX", "Irrompibilidad IX"] },
+        { nombre: "Pico", nivel: 9, icon: "⛏️", enchants: ["Eficiencia IX", "Reparación IX", "Irrompibilidad IX"] },
+        { nombre: "Hacha", nivel: 9, icon: "🪓", enchants: ["Eficiencia IX", "Reparación IX", "Irrompibilidad IX"] },
+        { nombre: "Pala", nivel: 9, icon: "🪵", enchants: ["Eficiencia IX", "Reparación IX", "Irrompibilidad IX"] },
+        { nombre: "Escudo", nivel: 9, icon: "🛡️", enchants: ["Reparación IX", "Irrompibilidad IX"] },
+        { nombre: "Arco", nivel: 9, icon: "🏹", enchants: ["Reparación IX", "Irrompibilidad IX"] },
+      ],
+      armadura: [
+        { nombre: "Casco", nivel: 9, icon: "🪖", enchants: ["Protección IX", "Reparación IX", "Irrompibilidad IX"] },
+        { nombre: "Peto", nivel: 9, icon: "🦺", enchants: ["Protección IX", "Reparación IX", "Irrompibilidad IX"] },
+        { nombre: "Pantalón", nivel: 9, icon: "👖", enchants: ["Protección IX", "Reparación IX", "Irrompibilidad IX"] },
+        { nombre: "Botas", nivel: 9, icon: "👢", enchants: ["Protección IX", "Reparación IX", "Irrompibilidad IX"] },
+      ],
+    },
   },
-  // 👆 Copia un bloque completo { ... } y pégalo aquí para agregar otro kit
+  {
+    id: "kit-premium",
+    nombre: "Kit Premium",
+    apodo: "Guardian",
+    slug: "kit-premium",
+    pagina: "kits/premium.html",
+    tipo: "Kit",
+    precio: "8.50",
+    icono: "corona",
+    destacado: false,
+    desc: "La fuerza definitiva. Desata el poder del dragón con equipo legendario y una presencia mística inigualable.",
+    beneficios: [
+      "Armadura Protección X",
+      "Espada Filo X",
+      "Herramientas Eficiencia X",
+      "Extras y llaves incluidas",
+    ],
+    pagina_detalle: {
+      titulo_hero: "KIT PREMIUM",
+      subtitulo_hero: "Guardian",
+      badge: "Kit",
+      precio_label: "8.50 USD",
+      descripcion_titulo: "La fuerza definitiva",
+      descripcion: "Desata el poder del dragón con equipo legendario y una presencia mística inigualable.",
+      obtendras: [],
+      comandos: [],
+      recompensa: [
+        { item: "Manzana Dorada ×94", icon: "🍎" },
+        { item: "Zanahoria Dorada ×94", icon: "🥕" },
+        { item: "10 Escombros Ancestrales", icon: "🪨" },
+        { item: "6 Bloques de Diamante", icon: "💎" },
+        { item: "12 Bloques de Oro", icon: "🟨" },
+        { item: "12 Bloques de Hierro", icon: "⬜" },
+        { item: "6 Bloques de Esmeralda", icon: "🟢" },
+        { item: "x3 Llaves Comunes", icon: "🔑" },
+        { item: "x3 Llaves Raras", icon: "🗝️" },
+        { item: "x3 Llaves Épicas", icon: "✨" },
+      ],
+      recompensa_10d: [],
+      herramientas: [
+        { nombre: "Espada", nivel: 10, icon: "⚔️", enchants: ["Filo X", "Aspecto de Fuego X", "Reparación X", "Irrompibilidad X"] },
+        { nombre: "Pico", nivel: 10, icon: "⛏️", enchants: ["Eficiencia X", "Reparación X", "Irrompibilidad X"] },
+        { nombre: "Hacha", nivel: 10, icon: "🪓", enchants: ["Eficiencia X", "Reparación X", "Irrompibilidad X"] },
+        { nombre: "Pala", nivel: 10, icon: "🪵", enchants: ["Eficiencia X", "Reparación X", "Irrompibilidad X"] },
+        { nombre: "Escudo", nivel: 10, icon: "🛡️", enchants: ["Reparación X", "Irrompibilidad X"] },
+        { nombre: "Arco", nivel: 10, icon: "🏹", enchants: ["Reparación X", "Irrompibilidad X"] },
+      ],
+      armadura: [
+        { nombre: "Casco", nivel: 10, icon: "🪖", enchants: ["Protección X", "Reparación X", "Irrompibilidad X"] },
+        { nombre: "Peto", nivel: 10, icon: "🦺", enchants: ["Protección X", "Reparación X", "Irrompibilidad X"] },
+        { nombre: "Pantalón", nivel: 10, icon: "👖", enchants: ["Protección X", "Reparación X", "Irrompibilidad X"] },
+        { nombre: "Botas", nivel: 10, icon: "👢", enchants: ["Protección X", "Reparación X", "Irrompibilidad X"] },
+      ],
+    },
+  },
 ];
 
 
 /* ----------------------------------------------------------------
    5.5. REGISTRO DE CATÁLOGOS
-   ----------------------------------------------------------------
-   Aquí es donde le "presentas" al sitio cada lista de productos.
-   Ahora mismo hay dos: rangos y kits. Si en el futuro quieres una
-   categoría totalmente nueva (ej. "Cosméticos", "Monedas",
-   "Mascotas"...) sigue estos 3 pasos:
-
-   PASO 1 — Crea tu nueva lista de productos, copiando el estilo de
-   RANGOS o KITS de más arriba. Por ejemplo:
-
-     const COSMETICOS = [
-       {
-         nombre: "Capa Fénix de Hielo",
-         tipo: "Cosmético",
-         precio: "4.00",
-         icono: "hielo",
-         destacado: false,
-         desc: "Una capa exclusiva con el diseño del fénix del servidor.",
-         beneficios: ["Aplica en toda la cuenta", "Efecto de partículas al caminar"],
-       },
-     ];
-
-   PASO 2 — Regístrala aquí abajo, dentro de CATALOGOS, con un
-   nombre corto en minúsculas (sin espacios) como clave:
-
-     cosmeticos: COSMETICOS,
-
-   PASO 3 — Crea la página: duplica el archivo kits.html, renómbralo
-   (ej. cosmeticos.html), y dentro de ese archivo busca:
-
-     <div class="grid" data-render="catalogo:kits"></div>
-
-   y cámbialo por:
-
-     <div class="grid" data-render="catalogo:cosmeticos"></div>
-
-   ¡Listo! Con eso ya tienes una categoría nueva funcionando, con la
-   misma tarjeta, mismo botón de compra y mismo estilo que rangos y
-   kits. No necesitas tocar css ni js para esto.
    ---------------------------------------------------------------- */
+const LLAVES = [
+  {
+    nombre: "Llave Común",
+    tipo: "Llave",
+    precio: "1.00",
+    icono: "cofre",
+    desc: "Abre cofres comunes con recompensas básicas del servidor.",
+    beneficios: ["1 uso", "Recompensas del pool común"],
+  },
+  {
+    nombre: "Llave Rara",
+    tipo: "Llave",
+    precio: "2.00",
+    icono: "gema",
+    desc: "Abre cofres raros con mejores recompensas.",
+    beneficios: ["1 uso", "Pool raro"],
+  },
+  {
+    nombre: "Llave Épica",
+    tipo: "Llave",
+    precio: "3.50",
+    icono: "estrella",
+    desc: "Abre cofres épicos con recompensas de alto valor.",
+    beneficios: ["1 uso", "Pool épico"],
+  },
+  {
+    nombre: "Llave VIP",
+    tipo: "Llave",
+    precio: "5.00",
+    icono: "corona",
+    destacado: true,
+    desc: "La llave exclusiva VIP con las mejores recompensas del servidor.",
+    beneficios: ["1 uso", "Pool VIP"],
+  },
+];
+
+const GEMAS = [
+  {
+    nombre: "Gema Demoníaca",
+    tipo: "Gema",
+    precio: "2.50",
+    icono: "fuego",
+    desc: "Moneda especial del servidor para intercambios y crafts.",
+    beneficios: ["Uso en economía del servidor"],
+  },
+  {
+    nombre: "Gema Espiritual",
+    tipo: "Gema",
+    precio: "2.50",
+    icono: "luna",
+    desc: "Gema espiritual para intercambios y eventos.",
+    beneficios: ["Uso en economía del servidor"],
+  },
+  {
+    nombre: "Gema Áurica",
+    tipo: "Gema",
+    precio: "3.00",
+    icono: "estrella",
+    destacado: true,
+    desc: "La gema más valiosa del sistema de economía de NAXOCKC.",
+    beneficios: ["Uso premium en economía"],
+  },
+];
+
+const COSMETICOS = [
+  {
+    nombre: "Partículas",
+    tipo: "Próximamente",
+    precio: "—",
+    icono: "estrella",
+    destacado: false,
+    desc: "Efectos de partículas exclusivos para personalizar tu presencia.",
+    beneficios: ["Disponible pronto", "Consulta al staff en Discord"],
+  },
+  {
+    nombre: "Alas",
+    tipo: "Próximamente",
+    precio: "—",
+    icono: "luna",
+    destacado: false,
+    desc: "Alas cosméticas con animaciones únicas.",
+    beneficios: ["Disponible pronto", "Consulta al staff en Discord"],
+  },
+  {
+    nombre: "Sombreros",
+    tipo: "Próximamente",
+    precio: "—",
+    icono: "corona",
+    destacado: false,
+    desc: "Sombreros y accesorios de cabeza personalizados.",
+    beneficios: ["Disponible pronto", "Consulta al staff en Discord"],
+  },
+  {
+    nombre: "Mascotas",
+    tipo: "Próximamente",
+    precio: "—",
+    icono: "gema",
+    destacado: false,
+    desc: "Compañeros cosméticos que te siguen en el mundo.",
+    beneficios: ["Disponible pronto", "Consulta al staff en Discord"],
+  },
+];
+
+const OTROS = [
+  {
+    nombre: "Servicios",
+    tipo: "Próximamente",
+    precio: "—",
+    icono: "rayo",
+    destacado: false,
+    desc: "Servicios personalizados y soporte prioritario.",
+    beneficios: ["Disponible pronto", "Abre un ticket en Discord"],
+  },
+  {
+    nombre: "Restauraciones",
+    tipo: "Próximamente",
+    precio: "—",
+    icono: "escudo",
+    destacado: false,
+    desc: "Restauración de inventario y recuperaciones asistidas.",
+    beneficios: ["Disponible pronto", "Abre un ticket en Discord"],
+  },
+  {
+    nombre: "Paquetes especiales",
+    tipo: "Próximamente",
+    precio: "—",
+    icono: "cofre",
+    destacado: false,
+    desc: "Combos y paquetes únicos del servidor.",
+    beneficios: ["Disponible pronto", "Abre un ticket en Discord"],
+  },
+  {
+    nombre: "Productos personalizados",
+    tipo: "Próximamente",
+    precio: "—",
+    icono: "estrella",
+    destacado: false,
+    desc: "Encargos a medida: nombres, transferencias y más.",
+    beneficios: ["Disponible pronto", "Abre un ticket en Discord"],
+  },
+];
+
 const CATALOGOS = {
   rangos: RANGOS,
   kits: KITS,
-  // 👆 agrega aquí tus catálogos nuevos, ej:  cosmeticos: COSMETICOS,
+  llaves: LLAVES,
+  gemas: GEMAS,
+  cosmeticos: COSMETICOS,
+  otros: OTROS,
 };
+
+/* Categorías del menú Tienda — una sola fuente para la navegación */
+const TIENDA_CATEGORIAS = [
+  { id: "rangos", nombre: "Rangos", href: "rangos.html" },
+  { id: "kits", nombre: "Kits", href: "kits.html" },
+  { id: "llaves", nombre: "Llaves", href: "llaves.html" },
+  { id: "gemas", nombre: "Gemas", href: "gemas.html" },
+  { id: "cosmeticos", nombre: "Cosméticos", href: "cosmeticos.html" },
+  { id: "otros", nombre: "Otros", href: "otros.html" },
+];
 
 
 /* ----------------------------------------------------------------
-   5.6. ALIADOS (servidores o comunidades asociadas)
-   ----------------------------------------------------------------
-   Se muestran en una sección de la portada. Para agregar uno:
-   copia un bloque, pégalo antes del ], y cambia los datos.
-   El campo "imagen" es opcional — si no lo pones, se muestra un
-   círculo con las iniciales del nombre.
+   5.6. ALIADOS
    ---------------------------------------------------------------- */
 const ALIADOS = [
   {
-    nombre: "SkyWars Élite",
-    // imagen: "images/aliados/skywars-elite.png",  👈 opcional
-    descripcion: "Servidor aliado especializado en minijuegos PvP.",
-    link: "#",
+    nombre: "Cool Kids Club",
+    imagen: "images/aliados/ckc.png",
+    descripcion: "CKC es una comunidad multijuegos creada para personas que buscan más que solo jugar. Aquí podrás conocer gente nueva, compartir momentos, unirte a partidas y disfrutar de un ambiente chill y libre de toxicidad.",
+    link: "https://discord.com/invite/xyCjghxMJR",
   },
-  {
-    nombre: "CraftUnion",
-    // imagen: "images/aliados/craftunion.png",
-    descripcion: "Comunidad hermana de supervivencia y economía.",
-    link: "#",
-  },
-  // 👆 Copia un bloque completo { ... } y pégalo aquí para agregar otro aliado
 ];
 
 
 /* ----------------------------------------------------------------
-   5.7. STAFF (equipo del servidor)
-   ----------------------------------------------------------------
-   Aparecen en la página staff.html. El campo "imagen" es opcional:
-   si no la agregas, se muestra un ícono o las iniciales del nombre.
-   El campo "discord" es opcional, es solo para mostrar su usuario.
+   5.7. STAFF
    ---------------------------------------------------------------- */
 const STAFF = [
   {
-    nombre: "TuNombre",
-    rol: "Fundador",
+    nombre: "The_Whally",
+    rol: "CEO & Owner",
     icono: "corona",
-    // imagen: "images/staff/tunombre.png",  👈 opcional, reemplaza al ícono
-    descripcion: "Creador y administrador general de NAXOCKC.",
-    discord: "tunombre",
+    descripcion: "Responsable de la administración y el desarrollo del servidor. Supervisa configuraciones, sistemas, soporte y la atención de tickets, asegurando el correcto funcionamiento de NAXOCKC.",
+    discord: "the_whally",
   },
   {
-    nombre: "Ejemplo_Mod",
-    rol: "Moderador",
+    nombre: "Amethystmel",
+    rol: "Owner",
+    icono: "gema",
+    descripcion: "Encargada del diseño del spawn, publicidad y promociones. Creadora de contenido y streamer, apoya en la administración general y la resolución de tareas básicas del servidor.",
+    discord: "amethystmel",
+  },
+  {
+    nombre: "Ling",
+    rol: "Owner",
+    icono: "luna",
+    descripcion: "Apoya en la administración del servidor y la atención a los jugadores. Colabora en la gestión general y, ocasionalmente, en configuraciones y tareas técnicas.",
+    discord: "ling",
+  },
+  {
+    nombre: "w_Oz",
+    rol: "Manager Admin",
     icono: "escudo",
-    descripcion: "Encargado de mantener el orden y ayudar a la comunidad.",
-    discord: "ejemplo_mod",
+    descripcion: "Responsable de la administración diaria y la atención a los jugadores. Miembro amigo del server.",
+    discord: "w_oz",
   },
   {
-    nombre: "Ejemplo_Builder",
-    rol: "Constructor",
-    icono: "arbol",
-    descripcion: "Diseña las construcciones y eventos del mundo de NAXOCKC.",
-    discord: "ejemplo_builder",
+    nombre: "xTFelix",
+    rol: "Admin Dev",
+    icono: "rayo",
+    descripcion: "Especializado en configuraciones y desarrollo del servidor. Colabora en tareas técnicas y de mantenimiento, apoyando al equipo de administración.",
+    discord: "xtfelix",
   },
-  // 👆 Copia un bloque completo { ... } y pégalo aquí para agregar a alguien más del staff
+  {
+    nombre: "SoyJaimico",
+    rol: "Admin",
+    icono: "escudo",
+    descripcion: "Responsable de la administración diaria y la atención a los jugadores. Gestiona consultas, soporte y mantiene el orden dentro de la comunidad.",
+    discord: "soyjaimico",
+  },
 ];
 
 
-/* ----------------------------------------------------------------
-   6. TESTIMONIOS
-   ---------------------------------------------------------------- */
 const TESTIMONIOS = [
   {
     texto: "Compré el rango VIP Élite y me lo entregaron en menos de 20 minutos. Todo clarísimo por Discord.",
