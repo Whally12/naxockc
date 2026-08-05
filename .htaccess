@@ -1,0 +1,26 @@
+# NAXOCKC — URLs limpias (sin .html)
+# Requiere: Apache con mod_rewrite habilitado
+
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# Forzar HTTPS (opcional — descomenta si usas SSL en el dominio)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirigir index.html y / al pretty path /inicio
+RewriteRule ^index\.html$ /inicio [R=301,L,NC]
+
+# Redirigir cualquier *.html a la versión sin extensión (evita URLs duplicadas)
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# Alias /inicio → index.html
+RewriteRule ^inicio/?$ index.html [L,NC]
+
+# Si piden /algo y existe algo.html, servir ese archivo
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]

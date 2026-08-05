@@ -46,9 +46,9 @@ const DISCOUNT_CODES = {
    Edita solo href para cambiar los enlaces.
    ---------------------------------------------------------------- */
 const FOOTER_COMUNIDAD = [
-  { nombre: "Staff",              href: "staff.html", internal: true },
-  { nombre: "Wiki",               href: "wiki/index.html", internal: true },
-  { nombre: "Servidores aliados", href: "index.html#aliados", internal: true },
+  { nombre: "Staff",              href: "staff", internal: true },
+  { nombre: "Wiki",               href: "wiki", internal: true },
+  { nombre: "Servidores aliados", href: "inicio#aliados", internal: true },
   { nombre: "Discord",            href: DISCORD_URL, external: true },
   { nombre: "Facebook",           href: "#", external: true },
   { nombre: "TikTok",             href: "#", external: true },
@@ -150,7 +150,7 @@ const RANGOS = [
     nombre: "VIP",
     apodo: "Noble",
     slug: "vip",
-    pagina: "rangos/vip.html",
+    pagina: "rangos/vip",
     duracion: "Mensual",
     precio: "3.00",
     // precio_anterior: "5.00",   👈 descomenta esta línea para poner descuento
@@ -309,7 +309,7 @@ const RANGOS = [
     nombre: "VIP Básico",
     apodo: "Imperial",
     slug: "vip-basico",
-    pagina: "rangos/vip-basico.html",
+    pagina: "rangos/vip-basico",
     duracion: "Mensual",
     precio: "6.50",
     icono: "corona",
@@ -486,7 +486,7 @@ const RANGOS = [
     nombre: "VIP Élite",
     apodo: "Emperador",
     slug: "vip-elite",
-    pagina: "rangos/vip-elite.html",
+    pagina: "rangos/vip-elite",
     duracion: "Mensual",
     precio: "9.50",
     icono: "gema",
@@ -677,7 +677,7 @@ const RANGOS = [
     nombre: "VIP Premium",
     apodo: "Divinidad",
     slug: "vip-premium",
-    pagina: "rangos/vip-premium.html",
+    pagina: "rangos/vip-premium",
     duracion: "Mensual",
     precio: "13.50",
     icono: "corona",
@@ -890,7 +890,7 @@ const KITS = [
     nombre: "Kit Básico",
     apodo: "Guardian",
     slug: "kit-basico",
-    pagina: "kits/basico.html",
+    pagina: "kits/basico",
     tipo: "Kit",
     precio: "3.50",
     icono: "cofre",
@@ -945,7 +945,7 @@ const KITS = [
     nombre: "Kit Élite",
     apodo: "Guardian",
     slug: "kit-elite",
-    pagina: "kits/elite.html",
+    pagina: "kits/elite",
     tipo: "Kit",
     precio: "5.50",
     icono: "gema",
@@ -1000,7 +1000,7 @@ const KITS = [
     nombre: "Kit Premium",
     apodo: "Guardian",
     slug: "kit-premium",
-    pagina: "kits/premium.html",
+    pagina: "kits/premium",
     tipo: "Kit",
     precio: "8.50",
     icono: "corona",
@@ -1209,12 +1209,12 @@ const CATALOGOS = {
 
 /* Categorías del menú Tienda — una sola fuente para la navegación */
 const TIENDA_CATEGORIAS = [
-  { id: "rangos", nombre: "Rangos", href: "rangos.html" },
-  { id: "kits", nombre: "Kits", href: "kits.html" },
-  { id: "llaves", nombre: "Llaves", href: "llaves.html" },
-  { id: "gemas", nombre: "Gemas", href: "gemas.html" },
-  { id: "cosmeticos", nombre: "Cosméticos", href: "cosmeticos.html" },
-  { id: "otros", nombre: "Otros", href: "otros.html" },
+  { id: "rangos", nombre: "Rangos", href: "rangos" },
+  { id: "kits", nombre: "Kits", href: "kits" },
+  { id: "llaves", nombre: "Llaves", href: "llaves" },
+  { id: "gemas", nombre: "Gemas", href: "gemas" },
+  { id: "cosmeticos", nombre: "Cosméticos", href: "cosmeticos" },
+  { id: "otros", nombre: "Otros", href: "otros" },
 ];
 
 

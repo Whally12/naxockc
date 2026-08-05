@@ -1,0 +1,4 @@
+/index.html    /inicio    301
+/inicio        /index.html    200
+/*.html        /:splat    301
+/*             /:splat.html   200

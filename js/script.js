@@ -11,10 +11,11 @@ document.addEventListener("DOMContentLoaded", () => {
      NAVEGACIÓN GLOBAL (Tienda dropdown + links)
      ============================================================ */
   function getBasePrefix() {
-    const path = location.pathname.replace(/\\/g, "/");
-    if (path.includes("/wiki/")) return "../";
-    if (/\/rangos\//.test(path) && !/rangos\.html$/.test(path)) return "../";
-    if (/\/kits\//.test(path) && !/kits\.html$/.test(path)) return "../";
+    let path = location.pathname || "";
+    while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+    if (path.indexOf("/rangos/") >= 0) return "../";
+    if (path.indexOf("/kits/") >= 0) return "../";
+    if (path.indexOf("/wiki/") >= 0) return "../";
     return "";
   }
 
@@ -23,7 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!nav) return;
     const base = getBasePrefix();
     const path = location.pathname.replace(/\\/g, "/");
-    const file = path.split("/").pop() || "";
+    let file = path.split("/").filter(Boolean).pop() || "";
+    file = file.replace(/\.html$/i, "");
+    if (file === "index" || file === "") file = "inicio";
 
     const cats = (typeof TIENDA_CATEGORIAS !== "undefined" ? TIENDA_CATEGORIAS : [
       { id: "rangos", nombre: "Rangos", href: "rangos.html" },
@@ -34,9 +37,9 @@ document.addEventListener("DOMContentLoaded", () => {
       { id: "otros", nombre: "Otros", href: "otros.html" },
     ]);
 
-    const isStore = cats.some((c) => file === c.href);
+    const isStore = cats.some((c) => file === String(c.href).replace(/\.html$/i, ""));
     const dropItems = cats.map((c) => {
-      const active = file === c.href ? ' class="active"' : "";
+      const active = file === String(c.href).replace(/\.html$/i, "") ? ' class="active"' : "";
       return `<a href="${base}${c.href}"${active}>${c.nombre}</a>`;
     }).join("");
 
@@ -45,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const isInfo = ["calculadora", "como-comprar", "aliados"].some((h) => location.hash.replace("#","") === h);
 
     nav.innerHTML = `
-      <a href="${base}index.html"${file === "index.html" || file === "" ? ' class="active"' : ""}>Inicio</a>
+      <a href="${base}inicio"${file === "inicio" || file === "" ? ' class="active"' : ""}>Inicio</a>
       <div class="nav-dropdown${isStore ? " is-active" : ""}" data-drop="tienda">
         <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Tienda</button>
         <div class="nav-drop-menu" role="menu">${dropItems}</div>
@@ -53,13 +56,13 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="nav-dropdown${isInfo ? " is-active" : ""}" data-drop="info">
         <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Información</button>
         <div class="nav-drop-menu" role="menu">
-          <a href="${base}index.html#calculadora">Calculadora de compra</a>
-          <a href="${base}index.html#como-comprar">Cómo comprar</a>
-          <a href="${base}index.html#aliados">Servidores aliados</a>
+          <a href="${base}inicio#calculadora">Calculadora de compra</a>
+          <a href="${base}inicio#como-comprar">Cómo comprar</a>
+          <a href="${base}inicio#aliados">Servidores aliados</a>
         </div>
       </div>
-      <a href="${base}wiki/index.html"${path.includes("/wiki/") ? ' class="active"' : ""}>Wiki</a>
-      <a href="${base}staff.html"${file === "staff.html" ? ' class="active"' : ""}>Staff</a>
+      <a href="${base}wiki"${path.includes("/wiki") ? ' class="active"' : ""}>Wiki</a>
+      <a href="${base}staff"${file === "staff" ? ' class="active"' : ""}>Staff</a>
       <a class="btn-discord" data-discord-link href="${disc}" target="_blank" rel="noopener">Únete al Discord</a>
     `;
 
@@ -99,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
     const tiendaLinks = cats.map((c) =>
       `<li><a href="${base}${c.href}">${c.nombre}</a></li>`
-    ).join("") + `<li><a href="${base}index.html#como-comprar">Cómo comprar</a></li>`;
+    ).join("") + `<li><a href="${base}inicio#como-comprar">Cómo comprar</a></li>`;
 
     const com = (typeof FOOTER_COMUNIDAD !== "undefined" ? FOOTER_COMUNIDAD : []);
     const comLinks = com.map((item) => {
@@ -287,20 +290,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function resolveHref(pagina) {
     if (!pagina) return "";
-    let href = String(pagina);
-    const path = location.pathname.replace(/\\/g, "/");
-    if (path.includes("/wiki/")) href = "../" + href;
-    else if (/\/rangos\//.test(path) && !/rangos\.html$/.test(path))
-      href = href.replace(/^rangos\//, "").replace(/^kits\//, "../kits/");
-    else if (/\/kits\//.test(path) && !/kits\.html$/.test(path))
-      href = href.replace(/^kits\//, "").replace(/^rangos\//, "../rangos/");
+    let href = String(pagina).replace(/\.html$/i, "");
+    let path = location.pathname || "";
+    while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+    if (path.indexOf("/wiki/") >= 0) href = "../" + href;
+    else if (path.indexOf("/rangos/") >= 0) {
+      if (href.indexOf("rangos/") === 0) href = href.slice(7);
+      else if (href.indexOf("kits/") === 0) href = "../kits/" + href.slice(5);
+    } else if (path.indexOf("/kits/") >= 0) {
+      if (href.indexOf("kits/") === 0) href = href.slice(5);
+      else if (href.indexOf("rangos/") === 0) href = "../rangos/" + href.slice(7);
+    }
     return href;
   }
 
   function assetPath(src) {
     if (!src) return src;
-    const path = location.pathname.replace(/\\/g, "/");
-    if ((path.includes("/wiki/") || path.includes("/rangos/") || path.includes("/kits/")) && !src.startsWith("../") && !src.startsWith("http"))
+    let path = location.pathname || "";
+    while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+    const inSub = path.indexOf("/wiki/") >= 0 || path.indexOf("/rangos/") >= 0 || path.indexOf("/kits/") >= 0;
+    if (inSub && src.indexOf("../") !== 0 && src.indexOf("http") !== 0 && src.indexOf("/") !== 0)
       return "../" + src;
     return src;
   }
